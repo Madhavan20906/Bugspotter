@@ -1,0 +1,485 @@
+{
+ "generated": "2026-12-22",
+ "n": 20,
+ "max": 15,
+ "stop": 0.95,
+ "slips": [
+  0,
+  0.05,
+  0.1
+ ],
+ "domains": {
+  "subtraction": {
+   "strategies": {
+    "fixed": {
+     "accuracyAt": [
+      0.04185185185185185,
+      0.08074074074074074,
+      0.2644444444444444,
+      0.2737037037037037,
+      0.4381481481481482,
+      0.5307407407407407,
+      0.5548148148148148,
+      0.5696296296296296,
+      0.5733333333333334,
+      0.6374074074074074,
+      0.6374074074074074,
+      0.9581481481481482,
+      0.9885185185185185,
+      0.9885185185185185,
+      0.9885185185185185
+     ],
+     "meanProblems": 10.418148148148148,
+     "accuracyAtStop": 0.96,
+     "bySlip": {
+      "0": 0.9777777777777777,
+      "0.05": 0.9577777777777777,
+      "0.1": 0.9444444444444444
+     }
+    },
+    "random": {
+     "accuracyAt": [
+      0.1511111111111111,
+      0.2759259259259259,
+      0.3837037037037037,
+      0.48148148148148145,
+      0.5411111111111111,
+      0.5962962962962963,
+      0.6370370370370371,
+      0.6751851851851852,
+      0.702962962962963,
+      0.7214814814814815,
+      0.7459259259259259,
+      0.7666666666666667,
+      0.7922222222222223,
+      0.8081481481481482,
+      0.8185185185185185
+     ],
+     "meanProblems": 10.007777777777777,
+     "accuracyAtStop": 0.7722222222222223,
+     "bySlip": {
+      "0": 0.7844444444444445,
+      "0.05": 0.7711111111111111,
+      "0.1": 0.7611111111111111
+     }
+    },
+    "adaptive": {
+     "accuracyAt": [
+      0.4837037037037037,
+      0.8814814814814815,
+      0.9822222222222222,
+      0.9974074074074074,
+      0.9966666666666667,
+      0.9988888888888889,
+      0.9981481481481481,
+      0.9992592592592593,
+      0.9988888888888889,
+      0.9988888888888889,
+      0.9985185185185185,
+      0.9996296296296296,
+      0.9996296296296296,
+      0.9996296296296296,
+      0.9992592592592593
+     ],
+     "meanProblems": 3.203333333333333,
+     "accuracyAtStop": 0.9988888888888889,
+     "bySlip": {
+      "0": 1,
+      "0.05": 1,
+      "0.1": 0.9966666666666667
+     }
+    }
+   },
+   "perBug": {
+    "correct": {
+     "name": "Correct procedure",
+     "right": 58,
+     "total": 60,
+     "problems": 302
+    },
+    "smaller-from-larger": {
+     "name": "Smaller from larger",
+     "right": 60,
+     "total": 60,
+     "problems": 184
+    },
+    "borrow-no-decrement": {
+     "name": "Borrows but forgets to pay back",
+     "right": 60,
+     "total": 60,
+     "problems": 180
+    },
+    "borrow-skip-zero": {
+     "name": "Borrows past the zero",
+     "right": 60,
+     "total": 60,
+     "problems": 186
+    },
+    "borrow-stop-at-zero": {
+     "name": "Borrow stops at the zero",
+     "right": 60,
+     "total": 60,
+     "problems": 180
+    },
+    "zero-is-ten": {
+     "name": "Zero becomes ten",
+     "right": 60,
+     "total": 60,
+     "problems": 180
+    },
+    "zero-minus-n-is-n": {
+     "name": "0 − N = N",
+     "right": 60,
+     "total": 60,
+     "problems": 184
+    },
+    "zero-minus-n-is-zero": {
+     "name": "0 − N = 0",
+     "right": 60,
+     "total": 60,
+     "problems": 183
+    },
+    "n-minus-zero-is-zero": {
+     "name": "N − 0 = 0",
+     "right": 60,
+     "total": 60,
+     "problems": 180
+    },
+    "cant-take-write-zero": {
+     "name": "Can’t take, write 0",
+     "right": 60,
+     "total": 60,
+     "problems": 180
+    },
+    "quit-when-bottom-ends": {
+     "name": "Stops when the bottom number runs out",
+     "right": 60,
+     "total": 60,
+     "problems": 182
+    },
+    "borrow-from-leftmost": {
+     "name": "Always borrows from the far left",
+     "right": 60,
+     "total": 60,
+     "problems": 183
+    },
+    "pairs": {
+     "name": "Any two-bug combination",
+     "right": 1979,
+     "total": 1980,
+     "problems": 6345
+    }
+   },
+   "confusable": [],
+   "sameScore": [
+    {
+     "score": 3,
+     "of": 15,
+     "ids": [
+      "smaller-from-larger",
+      "borrow-no-decrement",
+      "cant-take-write-zero"
+     ]
+    },
+    {
+     "score": 13,
+     "of": 15,
+     "ids": [
+      "borrow-skip-zero",
+      "borrow-stop-at-zero",
+      "zero-is-ten"
+     ]
+    },
+    {
+     "score": 9,
+     "of": 15,
+     "ids": [
+      "zero-minus-n-is-n",
+      "zero-minus-n-is-zero"
+     ]
+    }
+   ]
+  },
+  "fractions": {
+   "strategies": {
+    "fixed": {
+     "accuracyAt": [
+      0.5523809523809524,
+      0.6833333333333333,
+      0.7047619047619048,
+      0.6976190476190476,
+      0.7047619047619048,
+      0.9809523809523809,
+      0.9904761904761905,
+      0.9928571428571429,
+      0.9928571428571429,
+      1,
+      1,
+      1,
+      0.9976190476190476,
+      0.9976190476190476,
+      0.9976190476190476
+     ],
+     "meanProblems": 4.478571428571429,
+     "accuracyAtStop": 0.9928571428571429,
+     "bySlip": {
+      "0": 1,
+      "0.05": 0.9928571428571429,
+      "0.1": 0.9857142857142858
+     }
+    },
+    "random": {
+     "accuracyAt": [
+      0.4666666666666667,
+      0.669047619047619,
+      0.780952380952381,
+      0.8666666666666667,
+      0.9214285714285714,
+      0.9476190476190476,
+      0.9571428571428572,
+      0.9642857142857143,
+      0.9738095238095238,
+      0.9880952380952381,
+      0.9904761904761905,
+      0.9904761904761905,
+      0.9928571428571429,
+      0.9904761904761905,
+      0.9976190476190476
+     ],
+     "meanProblems": 4.204761904761905,
+     "accuracyAtStop": 0.9976190476190476,
+     "bySlip": {
+      "0": 1,
+      "0.05": 1,
+      "0.1": 0.9928571428571429
+     }
+    },
+    "adaptive": {
+     "accuracyAt": [
+      0.6761904761904762,
+      0.9571428571428572,
+      0.9809523809523809,
+      0.9952380952380953,
+      0.9976190476190476,
+      0.9976190476190476,
+      0.9976190476190476,
+      0.9976190476190476,
+      0.9952380952380953,
+      0.9976190476190476,
+      0.9952380952380953,
+      0.9928571428571429,
+      0.9928571428571429,
+      0.9928571428571429,
+      1
+     ],
+     "meanProblems": 3.261904761904762,
+     "accuracyAtStop": 0.9976190476190476,
+     "bySlip": {
+      "0": 1,
+      "0.05": 0.9928571428571429,
+      "0.1": 1
+     }
+    }
+   },
+   "perBug": {
+    "correct": {
+     "name": "Correct procedure",
+     "right": 59,
+     "total": 60,
+     "problems": 275
+    },
+    "add-across": {
+     "name": "Adds tops and adds bottoms",
+     "right": 60,
+     "total": 60,
+     "problems": 180
+    },
+    "keep-larger-denominator": {
+     "name": "Adds tops, keeps the larger bottom",
+     "right": 60,
+     "total": 60,
+     "problems": 183
+    },
+    "add-tops-multiply-bottoms": {
+     "name": "Adds tops, multiplies bottoms",
+     "right": 60,
+     "total": 60,
+     "problems": 182
+    },
+    "lcd-no-scale": {
+     "name": "Common bottom, unchanged tops",
+     "right": 60,
+     "total": 60,
+     "problems": 181
+    },
+    "multiply-common-denominator": {
+     "name": "Common bottom before multiplying",
+     "right": 60,
+     "total": 60,
+     "problems": 185
+    },
+    "multiply-cross": {
+     "name": "Cross-multiplies",
+     "right": 60,
+     "total": 60,
+     "problems": 184
+    }
+   },
+   "confusable": [],
+   "sameScore": [
+    {
+     "score": 4,
+     "of": 10,
+     "ids": [
+      "add-across",
+      "add-tops-multiply-bottoms"
+     ]
+    },
+    {
+     "score": 5,
+     "of": 10,
+     "ids": [
+      "keep-larger-denominator",
+      "lcd-no-scale"
+     ]
+    },
+    {
+     "score": 6,
+     "of": 10,
+     "ids": [
+      "multiply-common-denominator",
+      "multiply-cross"
+     ]
+    }
+   ]
+  },
+  "decimals": {
+   "strategies": {
+    "fixed": {
+     "accuracyAt": [
+      0.3194444444444444,
+      0.4861111111111111,
+      0.6416666666666667,
+      0.6416666666666667,
+      0.9277777777777778,
+      0.9416666666666667,
+      0.95,
+      0.9416666666666667,
+      0.9416666666666667,
+      0.9472222222222222,
+      0.9472222222222222,
+      0.9583333333333334,
+      0.9638888888888889,
+      0.9638888888888889,
+      0.9638888888888889
+     ],
+     "meanProblems": 6.583333333333333,
+     "accuracyAtStop": 0.9611111111111111,
+     "bySlip": {
+      "0": 1,
+      "0.05": 0.95,
+      "0.1": 0.9333333333333333
+     }
+    },
+    "random": {
+     "accuracyAt": [
+      0.3111111111111111,
+      0.4388888888888889,
+      0.5222222222222223,
+      0.5916666666666667,
+      0.6472222222222223,
+      0.7083333333333334,
+      0.7527777777777778,
+      0.7833333333333333,
+      0.8111111111111111,
+      0.8277777777777777,
+      0.8527777777777777,
+      0.8694444444444445,
+      0.8972222222222223,
+      0.9083333333333333,
+      0.9166666666666666
+     ],
+     "meanProblems": 9.730555555555556,
+     "accuracyAtStop": 0.9138888888888889,
+     "bySlip": {
+      "0": 0.95,
+      "0.05": 0.925,
+      "0.1": 0.8666666666666667
+     }
+    },
+    "adaptive": {
+     "accuracyAt": [
+      0.48055555555555557,
+      0.7861111111111111,
+      0.9388888888888889,
+      0.9583333333333334,
+      0.975,
+      0.9944444444444445,
+      0.9944444444444445,
+      0.9944444444444445,
+      0.9972222222222222,
+      0.9972222222222222,
+      0.9972222222222222,
+      0.9972222222222222,
+      1,
+      1,
+      1
+     ],
+     "meanProblems": 4.044444444444444,
+     "accuracyAtStop": 0.9916666666666667,
+     "bySlip": {
+      "0": 1,
+      "0.05": 0.9916666666666667,
+      "0.1": 0.9833333333333333
+     }
+    }
+   },
+   "perBug": {
+    "correct": {
+     "name": "Understands place value",
+     "right": 60,
+     "total": 60,
+     "problems": 272
+    },
+    "longer-is-larger": {
+     "name": "Longer is larger",
+     "right": 59,
+     "total": 60,
+     "problems": 253
+    },
+    "shorter-is-larger": {
+     "name": "Shorter is larger",
+     "right": 60,
+     "total": 60,
+     "problems": 267
+    },
+    "reciprocal": {
+     "name": "Reciprocal thinking",
+     "right": 58,
+     "total": 60,
+     "problems": 202
+    },
+    "zero-makes-small": {
+     "name": "Zero makes it small",
+     "right": 60,
+     "total": 60,
+     "problems": 262
+    },
+    "money-thinking": {
+     "name": "Money thinking",
+     "right": 60,
+     "total": 60,
+     "problems": 200
+    }
+   },
+   "confusable": [],
+   "sameScore": []
+  }
+ },
+ "combined": {
+  "total": 44,
+  "unknown": 6,
+  "partial": 33,
+  "other": 5
+ }
+}
