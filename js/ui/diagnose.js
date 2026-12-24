@@ -1,11 +1,11 @@
 // Diagnose: a live adaptive session, or a finished worksheet entered by a teacher.
-import { diagnose, nextProblem } from '../engine/core.js';
+import { STOPPING, diagnose, nextProblem, shouldStop } from '../engine/core.js';
 import { domains } from '../engine/domains.js';
 import { answerHTML, beliefsHTML, esc, problemHTML } from './render.js';
 import { reportHTML } from './report.js';
 import { animateBars, domainSwitch } from './shared.js';
 
-const STOP = 0.95, MIN = 3, MAX = 12;
+const { confidence: STOP, minProblems: MIN } = STOPPING;
 
 export function diagnosePage(main, params) {
   const s = { dom: domains[params.get('topic')] || domains.subtraction, mode: params.get('mode') === 'sheet' ? 'sheet' : 'live', who: params.get('as') || 'me', obs: [], current: null, done: false };
@@ -41,7 +41,7 @@ export function diagnosePage(main, params) {
     const pane = main.querySelector('#pane');
     const post = diagnose(s.dom, s.obs);
     const top = post[0];
-    if (!s.done && s.obs.length && ((top.p >= STOP && s.obs.length >= MIN) || s.obs.length >= MAX)) s.done = true;
+    if (!s.done && s.obs.length && shouldStop(top, s.obs.length)) s.done = true;
     if (!s.done && !s.current) s.current = nextProblem(s.dom, s.obs, s.dom.pool());
     if (!s.current) s.done = true;
 

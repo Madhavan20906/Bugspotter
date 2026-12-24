@@ -28,12 +28,12 @@ function subtractionWork(dom, p, h) {
   const n = cols.length;
   const order = [...cols].reverse();
   const rightOrder = [...right].reverse();
-  let marks = '<div class="cell"></div>', tops = '<div class="cell"></div>', bots = '<div class="cell">−</div>', ans = '<div class="cell rule"></div>';
+  let marks = '<div class="cell"></div>', tops = '<div class="cell"></div>', bots = `<div class="cell">${h.bug?.add ? '+' : '−'}</div>`, ans = '<div class="cell rule"></div>';
   // Leading zeros are computed but not written, as on paper.
   const lead = rows => { const out = rows.map(c => (c.written === null ? '' : String(c.written))); for (let i = 0; i < out.length - 1 && (out[i] === '0' || out[i] === ''); i++) out[i] = ''; return out; };
   const shown = lead(order), rightShown = lead(rightOrder);
   order.forEach((c, i) => {
-    const m = c.marks.map((v, k) => (k < c.marks.length - 1 ? `<s>${v}</s>` : v)).join('');
+    const m = c.carry ? c.carry : c.marks.map((v, k) => (k < c.marks.length - 1 ? `<s>${v}</s>` : v)).join('');
     marks += `<div class="cell marks">${m}</div>`;
     tops += `<div class="cell"><span class="${c.marks.length ? 'crossed' : ''}">${c.top}</span>${c.plus10 ? '<span class="ten">1</span>' : ''}</div>`;
     bots += `<div class="cell">${c.bottom ?? ''}</div>`;
@@ -42,7 +42,7 @@ function subtractionWork(dom, p, h) {
     ans += `<div class="cell rule ans${off ? ' off' : ''}"${w.length > 1 ? ' style="font-size:1rem"' : ''}>${w}</div>`;
   });
   const answer = h.solve(p);
-  return `<div class="col-work" role="img" aria-label="${esc(`${p.top} minus ${p.bottom}, worked with “${h.name}”, gives ${answer}`)}" style="grid-template-columns: repeat(${n + 1}, var(--sq))">${marks}${tops}${bots}${ans}</div>`;
+  return `<div class="col-work" role="img" aria-label="${esc(`${p.top} ${h.bug?.add ? 'plus' : 'minus'} ${p.bottom}, worked with “${h.name}”, gives ${answer}`)}" style="grid-template-columns: repeat(${n + 1}, var(--sq))">${marks}${tops}${bots}${ans}</div>`;
 }
 
 const fracSteps = {

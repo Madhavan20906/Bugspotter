@@ -1,8 +1,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { diagnose, nextProblem, UNKNOWN, rng } from '../js/engine/core.js';
+import { diagnose, nextProblem, exposers, UNKNOWN, rng } from '../js/engine/core.js';
 import { domains } from '../js/engine/domains.js';
-import { run } from '../js/engine/subtraction.js';
+import { run, REAL_ERRORS, ADDED_AFTER_CHECK } from '../js/engine/subtraction.js';
 
 const S = domains.subtraction, Fr = domains.fractions, D = domains.decimals;
 const solve = (dom, id, p) => dom.hypotheses.find(h => h.id === id).solve(p);
@@ -53,7 +53,7 @@ for (const dom of Object.values(domains)) {
         const p = nextProblem(dom, obs, pool);
         if (!p) break;
         obs.push({ problem: p, answer: h.solve(p) });
-        if (diagnose(dom, obs)[0].p > 0.95) break;
+        if (obs.length >= 3 && diagnose(dom, obs)[0].p > 0.95) break; // same stopping rule as the app
       }
       const top = diagnose(dom, obs)[0];
       assert.equal(top.id, h.id, `${h.id} after ${obs.length}`);
@@ -70,4 +70,61 @@ test('answers no rule explains are reported as an unknown pattern', () => {
 test('one slip does not flip a correct student into a bug', () => {
   const obs = S.fixedTest.map((p, i) => ({ problem: p, answer: p.top - p.bottom + (i === 4 ? 10 : 0) }));
   assert.equal(diagnose(S, obs)[0].id, 'correct');
+});
+
+test('real errors on 431 − 163: the added rules explain 594 and 278, nothing invents 269', () => {
+  const p = REAL_ERRORS.problem;
+  assert.deepEqual(REAL_ERRORS.answers, [332, 278, 594, 269]); // 378 is a prediction, not a published answer
+  assert.equal(solve(S, 'correct', p), 268);
+  assert.equal(solve(S, 'smaller-from-larger', p), 332);
+  assert.equal(solve(S, 'adds-instead', p), 594);
+  assert.equal(solve(S, 'borrow-no-decrement-once', p), 278);
+  assert.equal(solve(S, 'borrow-no-decrement', p), 378);
+  const explains = (a, hs) => hs.some(h => h.id !== 'correct' && h.solve(p) === a);
+  const before = S.hypotheses.filter(h => !(h.parts || [h.id]).some(id => ADDED_AFTER_CHECK.includes(id)));
+  assert.deepEqual(REAL_ERRORS.answers.map(a => explains(a, before)), [true, false, false, false]);
+  assert.deepEqual(REAL_ERRORS.answers.map(a => explains(a, S.hypotheses)), [true, true, true, false]);
+});
+
+test('"adds instead" is never paired and its working is addition with carries', () => {
+  assert.equal(S.hypotheses.filter(h => h.parts?.includes('adds-instead')).length, 0);
+  assert.ok(!S.hypotheses.some(h => h.id === 'borrow-from-leftmost+borrow-no-decrement-once'), 'contradictory pay-back rules are not paired');
+  const { cols } = run(95, 37, { add: true });
+  assert.equal(cols[1].carry, 1);
+  assert.ok(cols.every(c => c.marks.length === 0), 'no borrow marks in an addition');
+});
+
+test('adding carries like a student would', () => {
+  assert.equal(solve(S, 'adds-instead', S.parse('95-37')), 132);
+});
+
+test('the self-check never approves a wrong answer', () => {
+  const approves = /good sign|it works/i;
+  for (const dom of Object.values(domains)) {
+    const pool = dom.pool();
+    for (const h of dom.hypotheses.slice(1)) for (const p of exposers(dom, h.id, pool)) {
+      assert.ok(!approves.test(dom.check(p, h.solve(p))), `${dom.id} ${h.id} ${dom.format(p)}`);
+    }
+  }
+  assert.match(Fr.check(Fr.parse('1/2+1/3'), { n: 5, d: 6 }), /good sign/);
+  assert.doesNotMatch(Fr.check(Fr.parse('1/2+1/3'), { n: 2, d: 3 }), /good sign/); // keep-larger-denominator
+  assert.doesNotMatch(Fr.check(Fr.parse('1/2×1/2'), solve(Fr, 'multiply-common-denominator', Fr.parse('1/2×1/2'))), /good sign/);
+});
+
+test('reordered problems count as the same problem', () => {
+  assert.equal(Fr.problemKey(Fr.parse('1/2+1/3')), Fr.problemKey(Fr.parse('1/3+1/2')));
+  assert.equal(Fr.problemKey(Fr.parse('1/2×1/3')), Fr.problemKey(Fr.parse('1/3×1/2')));
+  assert.notEqual(Fr.problemKey(Fr.parse('1/2+1/3')), Fr.problemKey(Fr.parse('1/2×1/3')));
+  assert.equal(D.problemKey(D.parse('0.4 vs 0.35')), D.problemKey(D.parse('0.35 vs 0.4')));
+  assert.notEqual(S.problemKey(S.parse('83-44')), S.problemKey(S.parse('44-83') || { top: 44, bottom: 83 }));
+  for (const dom of [Fr, D]) {
+    const pool = dom.pool();
+    assert.equal(new Set(pool.map(dom.problemKey)).size, pool.length, `${dom.id} pool has no reordered repeats`);
+    const first = dom.fixedTest[0];
+    const swapped = dom.id === 'fractions' ? { ...first, a: first.c, b: first.d, c: first.a, d: first.b } : { x: first.y, y: first.x };
+    for (const h of dom.hypotheses) {
+      const next = nextProblem(dom, [{ problem: first, answer: h.solve(first) }], [swapped, ...pool]);
+      assert.notEqual(next, swapped, `${dom.id} ${h.id} asked the same problem reordered`);
+    }
+  }
 });

@@ -56,7 +56,7 @@ export function reportHTML(dom, obs, post) {
       <div class="callout"><p>Let the student catch it themselves. ${esc(dom.check(shown.problem, shown.answer))}</p></div>
       ${proof ? `<p>To confirm it, give them ${problemHTML(dom, proof)}. If this is the rule, they will write <span class="hand">${answerHTML(dom, predict(h, proof), proof)}</span>. The correct answer is <span class="hand">${answerHTML(dom, predict(correct, proof), proof)}</span>.</p>` : ''}
     </section>
-    <section style="margin-top:0"><h3>Every rule considered</h3>${beliefsHTML(dom, post, 5)}<p class="small muted">${dom.hypotheses.length} rules and an “unknown pattern” option were run on every answer. Sources: ${esc(dom.source)}.</p></section>
+    <section style="margin-top:0"><h3>Every rule considered</h3>${beliefsHTML(dom, post, 5)}<p class="small muted">${dom.hypotheses.length - 1} wrong rules, the correct procedure and an “unknown pattern” option were run on every answer. Sources: ${esc(dom.source)}.</p></section>
   </div>`;
 }
 

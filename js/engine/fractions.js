@@ -39,7 +39,8 @@ export const hypotheses = [
     'Estimate: 1/2 × 1/3 should be smaller than 1/2. Then name each rule with the operation it belongs to.'),
 ];
 
-export const problemKey = p => `${p.a}/${p.b}${p.op}${p.c}/${p.d}`;
+// a + b and b + a are the same problem (likewise ×), so asking one counts as asking both.
+export const problemKey = p => `${p.op}:${[`${p.a}/${p.b}`, `${p.c}/${p.d}`].sort().join(',')}`;
 const parse = s => {
   const m = String(s).replace(/\s/g, '').replace('*', '×').replace('x', '×').match(/^(\d+)\/(\d+)([+×])(\d+)\/(\d+)$/);
   if (!m) return null;
@@ -61,10 +62,21 @@ export function pool(seed = 7, size = 200) {
 }
 
 const val = f => f.n / f.d;
+// The self-check may only approve an answer that is actually right. A size estimate can rule an
+// answer out, but it can't prove one, so a wrong answer that passes the estimate gets an exact check.
 export function check(p, answer) {
+  const right = correct(p), ok = answer.n * right.d === right.n * answer.d;
   const big = Math.max(p.a / p.b, p.c / p.d), small = Math.min(p.a / p.b, p.c / p.d), v = val(answer);
-  if (p.op === '+') return v > big ? `Check: the sum (${fmt(answer)}) is bigger than both parts. That’s a good sign.` : `Check: ${fmt(answer)} is not bigger than both fractions you added. A sum of two positive amounts must be.`;
-  return v < small + 1e-9 ? `Check: multiplying by a fraction smaller than 1 made it smaller. That’s a good sign.` : `Check: ${fmt(answer)} is bigger than ${p.a}/${p.b} or ${p.c}/${p.d}. Taking a part of a part should shrink it.`;
+  const proper = p.a < p.b && p.c < p.d;
+  if (p.op === '+') {
+    if (v <= big + 1e-9) return `Check: ${fmt(answer)} is not bigger than both fractions you added. A sum of two positive amounts must be.`;
+    if (ok) return `Check: the sum (${fmt(answer)}) is bigger than both parts. That’s a good sign.`;
+    const L = lcm(p.b, p.d);
+    return `Check: ${fmt(answer)} is bigger than both parts, but size alone can’t prove it. Rewrite both with the same bottom: ${p.a * L / p.b}/${L} + ${p.c * L / p.d}/${L}. Add the tops. Do you get ${fmt(answer)}?`;
+  }
+  if (proper && v >= small - 1e-9) return `Check: ${fmt(answer)} is not smaller than ${p.a}/${p.b} and ${p.c}/${p.d}. Taking a part of a part should shrink it.`;
+  if (ok && proper) return `Check: multiplying by a fraction smaller than 1 made it smaller. That’s a good sign.`;
+  return `Check: a part of a part means multiplying the tops (${p.a} × ${p.c}) and the bottoms (${p.b} × ${p.d}). Do you get ${fmt(answer)}?`;
 }
 
 const fmt = f => (f.d === 1 ? String(f.n) : `${f.n}/${f.d}`);

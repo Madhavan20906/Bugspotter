@@ -11,8 +11,10 @@ export function run(top, bottom, bug = {}) {
   const len = cols.length;
   const set = (j, v) => { cols[j].marks.push(v); cols[j].cur = v; };
 
+  let forgot = false;
   const borrow = i => {
     if (bug.noDecrement) return true;
+    if (bug.noDecrementOnce && !forgot) { forgot = true; return true; }
     if (bug.borrowFromLeftmost && len - 1 > i + 1 && cols[len - 1].cur > 0) { set(len - 1, cols[len - 1].cur - 1); return true; }
     let j = i + 1;
     if (bug.skipZero) {
@@ -30,7 +32,18 @@ export function run(top, bottom, bug = {}) {
     return false;
   };
 
-  for (let i = 0; i < len; i++) {
+  if (bug.add) {
+    // Column addition with carries; a final carry joins the leftmost column, as a student would write it.
+    let carry = 0;
+    cols.forEach((c, i) => {
+      const sum = c.cur + (c.bottom ?? 0) + carry;
+      carry = i < len - 1 ? Math.floor(sum / 10) : 0;
+      if (carry) cols[i + 1].carry = carry;
+      c.written = i < len - 1 ? sum % 10 : sum;
+    });
+    cols[0].note = 'added';
+  }
+  for (let i = 0; i < len && !bug.add; i++) {
     const c = cols[i];
     if (c.bottom === null) {
       if (bug.quitEarly) { c.note = 'stopped: nothing underneath'; break; }
@@ -99,9 +112,30 @@ export const hypotheses = [
     'Borrows from the leftmost digit instead of the column next door.',
     'The student remembers “borrow from the big number” and takes it literally.',
     'Show regrouping one place at a time: a hundred breaks into tens, not straight into ones.'),
+  H('adds-instead', 'Adds instead of subtracting', { add: true },
+    'Adds the two numbers instead of subtracting them.',
+    'Addition is practised first and most, so under pressure the student falls back on the procedure they know best, especially when the sign is small or the page mixes both operations.',
+    'Before working, circle the sign and say the operation out loud. Then estimate: taking something away should give an answer smaller than the top number.'),
+  H('borrow-no-decrement-once', 'Forgets to pay back once', { noDecrementOnce: true },
+    'Forgets to take 1 from the next column on the first borrow only, then borrows correctly after that.',
+    'The student knows how to borrow but loses track in the first column, where the most is happening at once. Each later borrow gets more attention.',
+    'Check by adding: the answer comes out exactly 10 too big. Ask the student to cross out and rewrite the digit they borrowed from every time, before subtracting.'),
 ];
 
 const singles = hypotheses.slice(1);
+
+// Rules added on 2026-12-23 after checking the library against real student errors published by Magma Math.
+// The Evidence page reports coverage before and after, so it must know which ones these are.
+export const ADDED_AFTER_CHECK = ['adds-instead', 'borrow-no-decrement-once'];
+export const REAL_ERRORS = {
+  problem: { top: 431, bottom: 163 },
+  answers: [332, 278, 594, 269], // the four most common wrong answers, most frequent first
+  solutions: 2457,
+  wrong: 939,
+  topShare: 0.22, // 332 was about 22% of wrong answers; the source gives no share for the other three
+  source: 'Magma Math (company blog), “What Handwritten Subtraction Solutions Reveal About Thinking”, Amy Abdelsayed, 8 August 2025',
+  url: 'https://www.magmamath.com/post/what-handwritten-subtraction-solutions-reveal-about-thinking',
+};
 
 export const problemKey = p => `${p.top}-${p.bottom}`;
 const parse = s => {
@@ -145,6 +179,9 @@ export function check(p, answer) {
   const seen = new Set(hypotheses.map(h => sig(h.solve)));
   for (let i = 0; i < singles.length; i++) for (let j = i + 1; j < singles.length; j++) {
     const [A, B] = [singles[i], singles[j]];
+    if (A.bug.add || B.bug.add) continue; // adding replaces the whole procedure, so it can't combine with a subtraction bug
+    const payback = x => x.bug.noDecrement || x.bug.noDecrementOnce || x.bug.borrowFromLeftmost;
+    if (payback(A) && payback(B)) continue; // two contradictory rules for where the borrowed 1 comes from
     const h = H(`${A.id}+${B.id}`, `${A.name} + ${B.name}`, { ...A.bug, ...B.bug },
       `Two bugs at once. ${A.rule} ${B.rule}`, `${A.story} ${B.story}`, `${A.fix} ${B.fix}`);
     const s = sig(h.solve);
@@ -174,5 +211,5 @@ export const domain = {
   pool,
   check,
   random: seed => { const r = rng(seed); let p; while (!(p = generate(r))); return p; },
-  source: 'Brown & Burton (1978); VanLehn (1990)',
+  source: 'Brown & Burton (1978); VanLehn (1990); Magma Math (2025)',
 };

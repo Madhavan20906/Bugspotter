@@ -39,7 +39,8 @@ export const hypotheses = [
     'Use a measuring context (metres and millimetres) where the third decimal place matters.'),
 ];
 
-export const problemKey = p => `${p.x}|${p.y}`;
+// x vs y and y vs x are the same comparison.
+export const problemKey = p => [p.x, p.y].sort().join('|');
 const parse = s => {
   const m = String(s).replace(/\s/g, '').match(/^(\d+\.\d+|\d+)(?:,|vs|or|\|)(\d+\.\d+|\d+)$/i);
   return m && m[1] !== m[2] ? { x: m[1], y: m[2] } : null;

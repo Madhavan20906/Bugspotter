@@ -18,6 +18,13 @@ export const int = (r, lo, hi) => lo + Math.floor(r() * (hi - lo + 1));
 
 const DEFAULTS = { slip: 0.08, unknownPrior: 0.04 };
 
+// One stopping rule, shared by the app and the evaluation. Naming a wrong rule needs 3 problems;
+// "No misconception found" needs 5, to cut false all-clears for inconsistent students (chosen on eval seed 2026).
+export const STOPPING = { confidence: 0.95, minProblems: 3, maxProblems: 15, minBeforeCorrect: 5 };
+export const shouldStop = (top, n, rule = STOPPING) =>
+  n >= rule.maxProblems ||
+  (top.p >= rule.confidence && n >= (top.id === 'correct' ? Math.max(rule.minProblems, rule.minBeforeCorrect) : rule.minProblems));
+
 // Predictions are pure, so cache them per hypothesis and problem object (pools reuse objects).
 const cache = new WeakMap();
 export function predict(h, problem) {

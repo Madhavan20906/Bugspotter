@@ -10,7 +10,7 @@ export function libraryPage(main) {
     <div class="page-head">
       <h1>The bug library</h1>
       <p class="lede">Each misconception below is written as a procedure that runs. That is what lets Bugspotter predict, answer by answer, what a student holding it will write.</p>
-      <p class="muted">${total} rules in all, including ${pairs} pairs of subtraction bugs that students carry at the same time. The single rules come from published research on student errors. Sources are listed with each topic.</p>
+      <p class="muted">${total} wrong rules in all, including ${pairs} pairs of subtraction bugs that students carry at the same time, plus the correct procedure for each topic. Most single rules come from published research on student errors. Two subtraction rules were added after checking real student errors published by Magma Math (see <a href="#/evidence">Evidence</a>). Sources are listed with each topic.</p>
     </div>
     ${Object.values(domains).map(d => `<section>
       <h2>${esc(d.name)}</h2>
@@ -31,5 +31,6 @@ export function libraryPage(main) {
       <li>Steinle, V., &amp; Stacey, K. (1998). The incidence of misconceptions of decimal notation amongst students in grades 5 to 10. <i>MERGA</i>.</li>
       <li>Ni, Y., &amp; Zhou, Y.-D. (2005). Teaching and learning fraction and rational numbers: The origins and implications of whole number bias. <i>Educational Psychologist</i>, 40(1), 27–52.</li>
       <li>Ashlock, R. B. <i>Error Patterns in Computation</i>. Pearson (multiple editions).</li>
+      <li>Abdelsayed, A. (2025, August 8). What handwritten subtraction solutions reveal about thinking. <i>Magma Math</i> (company blog). <a href="https://www.magmamath.com/post/what-handwritten-subtraction-solutions-reveal-about-thinking">magmamath.com</a></li>
     </ul></section>`;
 }

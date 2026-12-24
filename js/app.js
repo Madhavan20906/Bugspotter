@@ -45,7 +45,7 @@ function home(main) {
       <h2>How it works</h2>
       <ol class="how" style="margin-top:20px">
         <li><h3>The student answers a few problems</h3><p class="muted">Usually three to five. Each next problem is the one most likely to tell the remaining rules apart.</p></li>
-        <li><h3>Every known wrong rule answers them too</h3><p class="muted">${Object.values(domains).reduce((n, d) => n + d.hypotheses.length, 0)} executable rules across subtraction, fractions and decimals, from research on how students actually go wrong. Slips are allowed for, and so is “a rule I don’t know”.</p></li>
+        <li><h3>Every known wrong rule answers them too</h3><p class="muted">${Object.values(domains).reduce((n, d) => n + d.hypotheses.length - 1, 0)} executable wrong rules across subtraction, fractions and decimals, plus the correct procedure for each, drawn from research and real student work. Slips are allowed for, and so is “a rule I don’t know”.</p></li>
         <li><h3>The rule that matches is named</h3><p class="muted">With the evidence, the working it produces, why it makes sense to the student, and the problem that would confirm it.</p></li>
       </ol>
     </section>

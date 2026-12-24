@@ -12,8 +12,8 @@ Built for ConstructEd 2026 (Understand and Diagnose).
 
 - **Diagnose:** run a live adaptive session or enter a finished worksheet. You get a report with the most likely rule, the student's working redrawn, an evidence table, why the rule makes sense to the student, how to fix it, a self-check, and a problem that would confirm the diagnosis.
 - **Detective:** for students. Find a pretend student's hidden rule, then prove it by predicting their next three answers.
-- **Bug library:** 58 executable rules across multi-digit subtraction (including 33 two-bug combinations), fraction addition and multiplication, and decimal comparison, drawn from Brown & Burton (1978), VanLehn (1990), Resnick et al. (1989), Steinle & Stacey (1998) and Ni & Zhou (2005).
-- **Evidence:** accuracy and problems needed on simulated students, compared across a fixed worksheet, random problems and adaptive choice, plus where it falls short.
+- **Bug library:** 64 executable wrong rules: 53 for multi-digit subtraction (13 single bugs and 40 two-bug combinations), 6 for fraction addition and multiplication, and 5 for decimal comparison. The correct procedure for each topic is modelled too. Most come from Brown & Burton (1978), VanLehn (1990), Resnick et al. (1989), Steinle & Stacey (1998) and Ni & Zhou (2005). Two were added after checking real student errors published by Magma Math (2025).
+- **Evidence:** accuracy and problems needed on simulated students, compared across a hand-written worksheet, an optimised fixed worksheet, random problems and adaptive choice. It also covers inconsistent students, a check against real student errors published by Magma Math, and where it falls short.
 
 ## Run it
 
