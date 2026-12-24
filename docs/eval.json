@@ -269,59 +269,59 @@
    "inconsistent": {
     "min3": {
      "0.9": {
-      "right": 258,
-      "wrong": 1,
-      "unknown": 1,
-      "wrongConfident": 1,
-      "calledCorrect": 1,
-      "problems": 866,
+      "right": 260,
+      "wrong": 0,
+      "unknown": 0,
+      "wrongConfident": 0,
+      "calledCorrect": 0,
+      "problems": 879,
       "total": 260
      },
      "0.7": {
-      "right": 214,
-      "wrong": 13,
-      "unknown": 33,
-      "wrongConfident": 12,
-      "calledCorrect": 13,
-      "problems": 1290,
+      "right": 223,
+      "wrong": 12,
+      "unknown": 25,
+      "wrongConfident": 9,
+      "calledCorrect": 12,
+      "problems": 1302,
       "total": 260
      },
      "0.5": {
-      "right": 130,
-      "wrong": 47,
+      "right": 126,
+      "wrong": 51,
       "unknown": 83,
-      "wrongConfident": 40,
-      "calledCorrect": 47,
-      "problems": 1801,
+      "wrongConfident": 42,
+      "calledCorrect": 51,
+      "problems": 1811,
       "total": 260
      }
     },
     "min5": {
      "0.9": {
-      "right": 259,
-      "wrong": 1,
+      "right": 260,
+      "wrong": 0,
       "unknown": 0,
-      "wrongConfident": 1,
-      "calledCorrect": 1,
-      "problems": 861,
+      "wrongConfident": 0,
+      "calledCorrect": 0,
+      "problems": 879,
       "total": 260
      },
      "0.7": {
-      "right": 204,
-      "wrong": 19,
-      "unknown": 37,
-      "wrongConfident": 16,
-      "calledCorrect": 19,
-      "problems": 1340,
+      "right": 223,
+      "wrong": 12,
+      "unknown": 25,
+      "wrongConfident": 9,
+      "calledCorrect": 12,
+      "problems": 1302,
       "total": 260
      },
      "0.5": {
-      "right": 114,
-      "wrong": 58,
-      "unknown": 88,
-      "wrongConfident": 53,
-      "calledCorrect": 58,
-      "problems": 1887,
+      "right": 126,
+      "wrong": 51,
+      "unknown": 83,
+      "wrongConfident": 42,
+      "calledCorrect": 51,
+      "problems": 1811,
       "total": 260
      }
     }
@@ -353,115 +353,115 @@
    "strategies": {
     "fixed": {
      "accuracyAt": [
-      0.5476190476190477,
-      0.6952380952380952,
+      0.5357142857142857,
+      0.6880952380952381,
       0.7,
-      0.6976190476190476,
       0.7,
-      0.9833333333333333,
+      0.7,
+      0.9809523809523809,
+      0.9952380952380953,
       0.9928571428571429,
       0.9928571428571429,
-      0.9880952380952381,
       0.9976190476190476,
       0.9976190476190476,
       0.9976190476190476,
       0.9976190476190476,
-      0.9928571428571429,
-      1
+      0.9952380952380953,
+      0.9976190476190476
      ],
-     "meanProblems": 4.480952380952381,
-     "accuracyAtStop": 0.9976190476190476,
+     "meanProblems": 4.533333333333333,
+     "accuracyAtStop": 0.9928571428571429,
      "bySlip": {
       "0": 1,
       "0.05": 1,
-      "0.1": 0.9928571428571429
+      "0.1": 0.9785714285714285
      }
     },
     "optimised": {
      "accuracyAt": [
-      0.6738095238095239,
-      0.9404761904761905,
-      0.9714285714285714,
-      0.9880952380952381,
+      0.6666666666666666,
+      0.9476190476190476,
+      0.9833333333333333,
       0.9857142857142858,
+      0.9833333333333333,
       0.9928571428571429,
       0.9928571428571429,
-      0.9928571428571429,
-      0.9904761904761905,
-      1,
-      1,
+      0.9952380952380953,
+      0.9952380952380953,
       0.9976190476190476,
       0.9952380952380953,
       0.9952380952380953,
-      0.9976190476190476
+      0.9952380952380953,
+      0.9952380952380953,
+      1
      ],
-     "meanProblems": 3.392857142857143,
-     "accuracyAtStop": 0.9904761904761905,
+     "meanProblems": 3.369047619047619,
+     "accuracyAtStop": 0.9880952380952381,
      "bySlip": {
       "0": 1,
       "0.05": 1,
-      "0.1": 0.9714285714285714
+      "0.1": 0.9642857142857143
      }
     },
     "random": {
      "accuracyAt": [
-      0.4523809523809524,
-      0.6714285714285714,
-      0.7904761904761904,
-      0.8690476190476191,
-      0.9095238095238095,
-      0.9404761904761905,
+      0.47619047619047616,
+      0.7,
+      0.8023809523809524,
+      0.8928571428571429,
+      0.9357142857142857,
       0.9642857142857143,
-      0.9738095238095238,
-      0.9833333333333333,
-      0.9952380952380953,
-      0.9976190476190476,
-      1,
-      1,
-      1,
-      1
-     ],
-     "meanProblems": 4.338095238095238,
-     "accuracyAtStop": 0.9976190476190476,
-     "bySlip": {
-      "0": 1,
-      "0.05": 1,
-      "0.1": 0.9928571428571429
-     }
-    },
-    "adaptive": {
-     "accuracyAt": [
-      0.6785714285714286,
-      0.9714285714285714,
+      0.9785714285714285,
+      0.9809523809523809,
+      0.9809523809523809,
       0.9928571428571429,
       0.9952380952380953,
-      0.9952380952380953,
-      1,
-      1,
-      1,
-      1,
-      1,
-      1,
-      1,
-      1,
+      0.9976190476190476,
+      0.9976190476190476,
       1,
       1
      ],
-     "meanProblems": 3.3785714285714286,
+     "meanProblems": 4.083333333333333,
      "accuracyAtStop": 1,
      "bySlip": {
       "0": 1,
       "0.05": 1,
       "0.1": 1
      }
+    },
+    "adaptive": {
+     "accuracyAt": [
+      0.680952380952381,
+      0.9571428571428572,
+      0.9809523809523809,
+      0.9880952380952381,
+      0.9857142857142858,
+      0.9952380952380953,
+      0.9952380952380953,
+      0.9928571428571429,
+      0.9880952380952381,
+      0.9952380952380953,
+      0.9952380952380953,
+      0.9952380952380953,
+      0.9952380952380953,
+      0.9928571428571429,
+      0.9952380952380953
+     ],
+     "meanProblems": 3.4571428571428573,
+     "accuracyAtStop": 0.9928571428571429,
+     "bySlip": {
+      "0": 1,
+      "0.05": 1,
+      "0.1": 0.9785714285714285
+     }
     }
    },
    "perBug": {
     "correct": {
      "name": "Correct procedure",
-     "right": 60,
+     "right": 58,
      "total": 60,
-     "problems": 326
+     "problems": 362
     },
     "add-across": {
      "name": "Adds tops and adds bottoms",
@@ -473,31 +473,31 @@
      "name": "Adds tops, keeps the larger bottom",
      "right": 60,
      "total": 60,
-     "problems": 182
+     "problems": 181
     },
     "add-tops-multiply-bottoms": {
      "name": "Adds tops, multiplies bottoms",
      "right": 60,
      "total": 60,
-     "problems": 181
+     "problems": 180
     },
     "lcd-no-scale": {
      "name": "Common bottom, unchanged tops",
      "right": 60,
      "total": 60,
-     "problems": 185
+     "problems": 181
     },
     "multiply-common-denominator": {
      "name": "Common bottom before multiplying",
-     "right": 60,
+     "right": 59,
      "total": 60,
-     "problems": 185
+     "problems": 183
     },
     "multiply-cross": {
      "name": "Cross-multiplies",
      "right": 60,
      "total": 60,
-     "problems": 180
+     "problems": 185
     }
    },
    "confusable": [],
@@ -530,59 +530,59 @@
    "inconsistent": {
     "min3": {
      "0.9": {
-      "right": 117,
-      "wrong": 3,
+      "right": 119,
+      "wrong": 1,
       "unknown": 0,
-      "wrongConfident": 3,
-      "calledCorrect": 3,
-      "problems": 396,
+      "wrongConfident": 1,
+      "calledCorrect": 1,
+      "problems": 399,
       "total": 120
      },
      "0.7": {
-      "right": 108,
-      "wrong": 11,
-      "unknown": 1,
-      "wrongConfident": 11,
-      "calledCorrect": 11,
-      "problems": 481,
+      "right": 97,
+      "wrong": 23,
+      "unknown": 0,
+      "wrongConfident": 23,
+      "calledCorrect": 23,
+      "problems": 514,
       "total": 120
      },
      "0.5": {
-      "right": 67,
-      "wrong": 50,
-      "unknown": 3,
-      "wrongConfident": 50,
-      "calledCorrect": 50,
-      "problems": 588,
+      "right": 70,
+      "wrong": 49,
+      "unknown": 1,
+      "wrongConfident": 47,
+      "calledCorrect": 49,
+      "problems": 602,
       "total": 120
      }
     },
     "min5": {
      "0.9": {
-      "right": 118,
-      "wrong": 2,
+      "right": 119,
+      "wrong": 1,
       "unknown": 0,
-      "wrongConfident": 2,
-      "calledCorrect": 2,
-      "problems": 395,
+      "wrongConfident": 1,
+      "calledCorrect": 1,
+      "problems": 399,
       "total": 120
      },
      "0.7": {
-      "right": 106,
-      "wrong": 14,
+      "right": 100,
+      "wrong": 20,
       "unknown": 0,
-      "wrongConfident": 14,
-      "calledCorrect": 14,
-      "problems": 487,
+      "wrongConfident": 20,
+      "calledCorrect": 20,
+      "problems": 537,
       "total": 120
      },
      "0.5": {
-      "right": 76,
-      "wrong": 44,
-      "unknown": 0,
-      "wrongConfident": 42,
-      "calledCorrect": 44,
-      "problems": 584,
+      "right": 73,
+      "wrong": 46,
+      "unknown": 1,
+      "wrongConfident": 44,
+      "calledCorrect": 46,
+      "problems": 649,
       "total": 120
      }
     }
@@ -614,145 +614,145 @@
    "strategies": {
     "fixed": {
      "accuracyAt": [
-      0.30277777777777776,
-      0.46111111111111114,
+      0.3277777777777778,
+      0.4638888888888889,
       0.6222222222222222,
-      0.6277777777777778,
-      0.9222222222222223,
-      0.9166666666666666,
-      0.925,
-      0.9305555555555556,
+      0.6416666666666667,
+      0.9444444444444444,
+      0.9444444444444444,
       0.9333333333333333,
       0.9388888888888889,
-      0.9388888888888889,
+      0.95,
+      0.95,
+      0.95,
+      0.9611111111111111,
+      0.9555555555555556,
       0.9583333333333334,
-      0.9666666666666667,
-      0.9638888888888889,
-      0.9638888888888889
+      0.9583333333333334
      ],
-     "meanProblems": 6.691666666666666,
+     "meanProblems": 6.580555555555556,
      "accuracyAtStop": 0.9583333333333334,
      "bySlip": {
       "0": 1,
-      "0.05": 0.975,
-      "0.1": 0.9
+      "0.05": 0.9666666666666667,
+      "0.1": 0.9083333333333333
      }
     },
     "optimised": {
      "accuracyAt": [
-      0.4777777777777778,
-      0.625,
-      0.7694444444444445,
-      0.9166666666666666,
-      0.9194444444444444,
-      0.9333333333333333,
-      0.9333333333333333,
-      0.9416666666666667,
+      0.48055555555555557,
+      0.6361111111111111,
+      0.7722222222222223,
+      0.9277777777777778,
+      0.95,
+      0.9527777777777777,
+      0.9555555555555556,
       0.9666666666666667,
-      0.9722222222222222,
-      0.975,
       0.9805555555555555,
+      0.9777777777777777,
+      0.9777777777777777,
+      0.9777777777777777,
+      0.9777777777777777,
       0.9861111111111112,
-      0.9861111111111112,
-      0.9916666666666667
+      0.9805555555555555
      ],
-     "meanProblems": 6.133333333333334,
-     "accuracyAtStop": 0.9722222222222222,
+     "meanProblems": 5.875,
+     "accuracyAtStop": 0.9833333333333333,
      "bySlip": {
       "0": 1,
-      "0.05": 0.9833333333333333,
-      "0.1": 0.9333333333333333
+      "0.05": 0.975,
+      "0.1": 0.975
      }
     },
     "random": {
      "accuracyAt": [
-      0.30833333333333335,
-      0.41944444444444445,
-      0.5111111111111111,
-      0.5861111111111111,
-      0.6527777777777778,
-      0.7138888888888889,
-      0.7444444444444445,
+      0.3,
+      0.41388888888888886,
+      0.5361111111111111,
+      0.6277777777777778,
+      0.6722222222222223,
+      0.7277777777777777,
+      0.7472222222222222,
       0.7777777777777778,
-      0.8194444444444444,
+      0.7888888888888889,
       0.8305555555555556,
-      0.85,
-      0.8611111111111112,
-      0.8777777777777778,
-      0.8777777777777778,
-      0.8861111111111111
+      0.8527777777777777,
+      0.8555555555555555,
+      0.875,
+      0.8944444444444445,
+      0.9
      ],
-     "meanProblems": 9.422222222222222,
-     "accuracyAtStop": 0.8861111111111111,
+     "meanProblems": 9.472222222222221,
+     "accuracyAtStop": 0.9,
      "bySlip": {
-      "0": 0.9,
-      "0.05": 0.875,
-      "0.1": 0.8833333333333333
+      "0": 0.95,
+      "0.05": 0.9,
+      "0.1": 0.85
      }
     },
     "adaptive": {
      "accuracyAt": [
-      0.475,
-      0.7666666666666667,
-      0.9444444444444444,
-      0.9611111111111111,
-      0.9805555555555555,
-      0.9833333333333333,
+      0.46944444444444444,
+      0.7444444444444445,
+      0.9194444444444444,
+      0.9472222222222222,
+      0.9722222222222222,
       0.9861111111111112,
-      0.9916666666666667,
-      0.9944444444444445,
-      0.9944444444444445,
-      0.9944444444444445,
-      0.9944444444444445,
-      0.9944444444444445,
+      0.9861111111111112,
       0.9972222222222222,
+      0.9972222222222222,
+      1,
+      1,
+      0.9972222222222222,
+      0.9972222222222222,
+      1,
       1
      ],
-     "meanProblems": 4.2444444444444445,
-     "accuracyAtStop": 0.9944444444444445,
+     "meanProblems": 4.283333333333333,
+     "accuracyAtStop": 0.9916666666666667,
      "bySlip": {
       "0": 1,
       "0.05": 1,
-      "0.1": 0.9833333333333333
+      "0.1": 0.975
      }
     }
    },
    "perBug": {
     "correct": {
      "name": "Understands place value",
-     "right": 59,
+     "right": 58,
      "total": 60,
-     "problems": 337
+     "problems": 338
     },
     "longer-is-larger": {
      "name": "Longer is larger",
-     "right": 60,
+     "right": 59,
      "total": 60,
-     "problems": 256
+     "problems": 266
     },
     "shorter-is-larger": {
      "name": "Shorter is larger",
      "right": 60,
      "total": 60,
-     "problems": 257
+     "problems": 254
     },
     "reciprocal": {
      "name": "Reciprocal thinking",
      "right": 60,
      "total": 60,
-     "problems": 205
+     "problems": 193
     },
     "zero-makes-small": {
      "name": "Zero makes it small",
      "right": 60,
      "total": 60,
-     "problems": 271
+     "problems": 274
     },
     "money-thinking": {
      "name": "Money thinking",
-     "right": 59,
+     "right": 60,
      "total": 60,
-     "problems": 202
+     "problems": 217
     }
    },
    "confusable": [],
@@ -764,55 +764,55 @@
       "wrong": 3,
       "unknown": 0,
       "wrongConfident": 3,
-      "calledCorrect": 2,
-      "problems": 424,
+      "calledCorrect": 0,
+      "problems": 459,
       "total": 100
      },
      "0.7": {
-      "right": 76,
-      "wrong": 21,
+      "right": 67,
+      "wrong": 30,
       "unknown": 3,
-      "wrongConfident": 20,
-      "calledCorrect": 16,
-      "problems": 666,
+      "wrongConfident": 28,
+      "calledCorrect": 20,
+      "problems": 583,
       "total": 100
      },
      "0.5": {
-      "right": 41,
-      "wrong": 50,
-      "unknown": 9,
-      "wrongConfident": 48,
-      "calledCorrect": 41,
-      "problems": 709,
+      "right": 38,
+      "wrong": 54,
+      "unknown": 8,
+      "wrongConfident": 50,
+      "calledCorrect": 49,
+      "problems": 677,
       "total": 100
      }
     },
     "min5": {
      "0.9": {
-      "right": 99,
-      "wrong": 1,
+      "right": 97,
+      "wrong": 3,
       "unknown": 0,
-      "wrongConfident": 1,
+      "wrongConfident": 3,
       "calledCorrect": 0,
-      "problems": 427,
+      "problems": 459,
       "total": 100
      },
      "0.7": {
-      "right": 82,
-      "wrong": 17,
-      "unknown": 1,
-      "wrongConfident": 15,
-      "calledCorrect": 10,
-      "problems": 591,
+      "right": 69,
+      "wrong": 27,
+      "unknown": 4,
+      "wrongConfident": 25,
+      "calledCorrect": 17,
+      "problems": 622,
       "total": 100
      },
      "0.5": {
-      "right": 39,
-      "wrong": 51,
-      "unknown": 10,
-      "wrongConfident": 48,
-      "calledCorrect": 43,
-      "problems": 762,
+      "right": 38,
+      "wrong": 54,
+      "unknown": 8,
+      "wrongConfident": 50,
+      "calledCorrect": 49,
+      "problems": 712,
       "total": 100
      }
     }

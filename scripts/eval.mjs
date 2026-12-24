@@ -57,26 +57,29 @@ function optimisedOrder(dom, pool, n) {
   return order;
 }
 
-function session(dom, answerFn, strategy, pool, r, order, rule = STOPPING) {
+// Every session runs to MAX problems and records where each stopping rule would have stopped,
+// so several rules can be compared on the same student and the same answers.
+function session(dom, answerFn, strategy, pool, r, order, rules = [STOPPING]) {
   const obs = [], trajectory = [];
   const seq = strategy === 'fixed' ? [...dom.fixedTest, ...pool.slice(dom.fixedTest.length)]
     : strategy === 'optimised' ? order
     : strategy === 'random' ? [...pool].sort(() => r() - 0.5) : null;
-  let stop = null;
+  const stops = rules.map(() => null);
   for (let k = 0; k < MAX; k++) {
     const p = strategy === 'adaptive' ? nextProblem(dom, obs, pool) : seq[k];
     if (!p) break;
     obs.push({ problem: p, answer: answerFn(p) });
     const top = diagnose(dom, obs)[0];
     trajectory.push(top.id);
-    if (!stop && shouldStop(top, obs.length, rule)) stop = { at: obs.length, call: top.id, p: top.p };
+    rules.forEach((rule, i) => { if (!stops[i] && shouldStop(top, obs.length, rule)) stops[i] = { at: obs.length, call: top.id, p: top.p }; });
   }
-  stop ||= { at: obs.length, call: trajectory.at(-1), p: 0 };
-  return { trajectory, stoppedAt: stop.at, stopCall: stop.call, stopP: stop.p };
+  const all = stops.map(st => st || { at: obs.length, call: trajectory.at(-1), p: 0 });
+  return { trajectory, stoppedAt: all[0].at, stopCall: all[0].call, stopP: all[0].p, stops: all };
 }
 
 const out = { generated: new Date().toISOString().slice(0, 10), seed: SEED, minBeforeCorrect: STOPPING.minBeforeCorrect, n: N, max: MAX, stop: STOPPING.confidence, minProblems: STOPPING.minProblems, slips: SLIPS, domains: {} };
 const r = rng(SEED);
+const ri = rng(SEED); // separate generator for the inconsistent-student section, so it doesn't depend on the runs before it
 
 for (const dom of Object.values(domains)) {
   const pool = dom.pool();
@@ -107,23 +110,25 @@ for (const dom of Object.values(domains)) {
   }
 
   // Inconsistent students: apply their rule only some of the time, otherwise answer correctly.
-  // The app's rule (5 before "No misconception found") against the earlier rule (3), kept for comparison.
+  // Paired comparison: each session is run once and scored under both rules, so both see the same students and answers.
   const rules = { min3: { ...STOPPING, minBeforeCorrect: 3 }, min5: STOPPING };
-  for (const [name, rule] of Object.entries(rules)) {
-    res.inconsistent[name] = {};
-    for (const c of CONSISTENCY) {
-      const t = { right: 0, wrong: 0, unknown: 0, wrongConfident: 0, calledCorrect: 0, problems: 0, total: 0 };
-      for (const h of dom.hypotheses.filter(h => h.id !== 'correct' && !h.parts)) {
-        for (let i = 0; i < N; i++) {
-          const s = session(dom, p => (r() < c ? h.solve(p) : dom.hypotheses[0].solve(p)), 'adaptive', pool, r, order, rule);
-          t.total++; t.problems += s.stoppedAt;
-          if (s.stopCall === h.id) t.right++;
-          else if (s.stopCall === UNKNOWN) t.unknown++;
-          else { t.wrong++; if (s.stopP >= STOPPING.confidence) t.wrongConfident++; if (s.stopCall === 'correct') t.calledCorrect++; }
-        }
+  const names = Object.keys(rules);
+  for (const name of names) res.inconsistent[name] = {};
+  for (const c of CONSISTENCY) {
+    const ts = names.map(() => ({ right: 0, wrong: 0, unknown: 0, wrongConfident: 0, calledCorrect: 0, problems: 0, total: 0 }));
+    for (const h of dom.hypotheses.filter(h => h.id !== 'correct' && !h.parts)) {
+      for (let i = 0; i < N; i++) {
+        const s = session(dom, p => (ri() < c ? h.solve(p) : dom.hypotheses[0].solve(p)), 'adaptive', pool, ri, order, Object.values(rules));
+        s.stops.forEach((st, k) => {
+          const t = ts[k];
+          t.total++; t.problems += st.at;
+          if (st.call === h.id) t.right++;
+          else if (st.call === UNKNOWN) t.unknown++;
+          else { t.wrong++; if (st.p >= STOPPING.confidence) t.wrongConfident++; if (st.call === 'correct') t.calledCorrect++; }
+        });
       }
-      res.inconsistent[name][c] = t;
     }
+    names.forEach((name, k) => { res.inconsistent[name][c] = ts[k]; });
   }
 
   // Which misconceptions give identical answers on the whole fixed worksheet?
@@ -182,7 +187,7 @@ for (const [id, d] of Object.entries(out.domains)) {
   md += `\nOptimised fixed worksheet order: ${d.optimisedOrder.join('; ')}.\n`;
   md += `\nPer misconception (adaptive):\n\n| Misconception | Diagnosed correctly | Mean problems |\n|---|---|---|\n`;
   for (const b of Object.values(d.perBug)) md += `| ${b.name} | ${pct(b.right / b.total)} | ${(b.problems / b.total).toFixed(1)} |\n`;
-  md += `\nInconsistent students (adaptive, single wrong rules applied only some of the time, otherwise correct):\n\n| Applies rule | Stopping rule | Right | Wrong | Unknown | Wrong at ≥95% confidence | of which “No misconception found” | Mean problems |\n|---|---|---|---|---|---|---|---|\n`;
+  md += `\nInconsistent students (adaptive, single wrong rules applied only some of the time, otherwise correct). The comparison is paired: each session is run once and scored under both stopping rules, so both rules see the same students and the same answers:\n\n| Applies rule | Stopping rule | Right | Wrong | Unknown | Wrong at ≥95% confidence | of which “No misconception found” | Mean problems |\n|---|---|---|---|---|---|---|---|\n`;
   for (const c of CONSISTENCY) for (const [name, label] of [['min3', 'earlier rule: 3 before “No misconception found”'], ['min5', 'app rule: 5 before “No misconception found”']]) {
     const t = d.inconsistent[name][c];
     md += `| ${c * 100}% | ${label} | ${pct(t.right / t.total)} | ${pct(t.wrong / t.total)} | ${pct(t.unknown / t.total)} | ${pct(t.wrongConfident / t.total)} | ${pct(t.calledCorrect / t.total)} | ${(t.problems / t.total).toFixed(1)} |\n`;

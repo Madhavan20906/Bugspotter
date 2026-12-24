@@ -79,6 +79,9 @@ test('real errors on 431 − 163: the added rules explain 594 and 278, nothing i
   assert.equal(solve(S, 'smaller-from-larger', p), 332);
   assert.equal(solve(S, 'adds-instead', p), 594);
   assert.equal(solve(S, 'borrow-no-decrement-once', p), 278);
+  // The first borrow here is from the hundreds, so forgetting it makes the answer 100 too big, not 10.
+  assert.equal(solve(S, 'borrow-no-decrement-once', { top: 106, bottom: 70 }), 136);
+  assert.equal(solve(S, 'correct', { top: 106, bottom: 70 }), 36);
   assert.equal(solve(S, 'borrow-no-decrement', p), 378);
   const explains = (a, hs) => hs.some(h => h.id !== 'correct' && h.solve(p) === a);
   const before = S.hypotheses.filter(h => !(h.parts || [h.id]).some(id => ADDED_AFTER_CHECK.includes(id)));

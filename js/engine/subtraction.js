@@ -119,7 +119,7 @@ export const hypotheses = [
   H('borrow-no-decrement-once', 'Forgets to pay back once', { noDecrementOnce: true },
     'Forgets to take 1 from the next column on the first borrow only, then borrows correctly after that.',
     'The student knows how to borrow but loses track in the first column, where the most is happening at once. Each later borrow gets more attention.',
-    'Check by adding: the answer comes out exactly 10 too big. Ask the student to cross out and rewrite the digit they borrowed from every time, before subtracting.'),
+    'Check by adding: the answer comes out too big by exactly 10, 100 or 1000, depending on which column the first borrow came from. Ask the student to cross out and rewrite the digit they borrowed from every time, before subtracting.'),
 ];
 
 const singles = hypotheses.slice(1);

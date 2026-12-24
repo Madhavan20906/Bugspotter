@@ -43,16 +43,16 @@ Per misconception (adaptive):
 | Forgets to pay back once | 100.0% | 3.2 |
 | Any two-bug combination | 99.8% | 3.3 |
 
-Inconsistent students (adaptive, single wrong rules applied only some of the time, otherwise correct):
+Inconsistent students (adaptive, single wrong rules applied only some of the time, otherwise correct). The comparison is paired: each session is run once and scored under both stopping rules, so both rules see the same students and the same answers:
 
 | Applies rule | Stopping rule | Right | Wrong | Unknown | Wrong at ≥95% confidence | of which “No misconception found” | Mean problems |
 |---|---|---|---|---|---|---|---|
-| 90% | earlier rule: 3 before “No misconception found” | 99.2% | 0.4% | 0.4% | 0.4% | 0.4% | 3.3 |
-| 90% | app rule: 5 before “No misconception found” | 99.6% | 0.4% | 0.0% | 0.4% | 0.4% | 3.3 |
-| 70% | earlier rule: 3 before “No misconception found” | 82.3% | 5.0% | 12.7% | 4.6% | 5.0% | 5.0 |
-| 70% | app rule: 5 before “No misconception found” | 78.5% | 7.3% | 14.2% | 6.2% | 7.3% | 5.2 |
-| 50% | earlier rule: 3 before “No misconception found” | 50.0% | 18.1% | 31.9% | 15.4% | 18.1% | 6.9 |
-| 50% | app rule: 5 before “No misconception found” | 43.8% | 22.3% | 33.8% | 20.4% | 22.3% | 7.3 |
+| 90% | earlier rule: 3 before “No misconception found” | 100.0% | 0.0% | 0.0% | 0.0% | 0.0% | 3.4 |
+| 90% | app rule: 5 before “No misconception found” | 100.0% | 0.0% | 0.0% | 0.0% | 0.0% | 3.4 |
+| 70% | earlier rule: 3 before “No misconception found” | 85.8% | 4.6% | 9.6% | 3.5% | 4.6% | 5.0 |
+| 70% | app rule: 5 before “No misconception found” | 85.8% | 4.6% | 9.6% | 3.5% | 4.6% | 5.0 |
+| 50% | earlier rule: 3 before “No misconception found” | 48.5% | 19.6% | 31.9% | 16.2% | 19.6% | 7.0 |
+| 50% | app rule: 5 before “No misconception found” | 48.5% | 19.6% | 31.9% | 16.2% | 19.6% | 7.0 |
 
 Indistinguishable on the fixed worksheet: borrow-no-decrement-once = borrow-skip-zero+borrow-no-decrement-once; borrow-no-decrement-once = borrow-stop-at-zero+borrow-no-decrement-once; borrow-no-decrement-once = zero-is-ten+borrow-no-decrement-once; borrow-skip-zero+borrow-no-decrement-once = borrow-stop-at-zero+borrow-no-decrement-once; borrow-skip-zero+borrow-no-decrement-once = zero-is-ten+borrow-no-decrement-once; borrow-stop-at-zero+borrow-no-decrement-once = zero-is-ten+borrow-no-decrement-once.
 
@@ -64,12 +64,12 @@ Same mark, different misconception (fixed worksheet): 3/15: smaller-from-larger,
 
 | Strategy | Accuracy at stop | Mean problems asked | Accuracy after 5 problems | after 10 |
 |---|---|---|---|---|
-| Fixed worksheet | 99.8% | 4.5 | 70.0% | 99.8% |
-| Optimised fixed worksheet | 99.0% | 3.4 | 98.6% | 100.0% |
-| Random problems | 99.8% | 4.3 | 91.0% | 99.5% |
-| Adaptive | 100.0% | 3.4 | 99.5% | 100.0% |
+| Fixed worksheet | 99.3% | 4.5 | 70.0% | 99.8% |
+| Optimised fixed worksheet | 98.8% | 3.4 | 98.3% | 99.8% |
+| Random problems | 100.0% | 4.1 | 93.6% | 99.3% |
+| Adaptive | 99.3% | 3.5 | 98.6% | 99.5% |
 
-Adaptive accuracy by slip rate: 0: 100.0%, 0.05: 100.0%, 0.1: 100.0%.
+Adaptive accuracy by slip rate: 0: 100.0%, 0.05: 100.0%, 0.1: 97.9%.
 
 Optimised fixed worksheet order: 3/4 + 1/6; 1/2 × 1/2; 3/6 + 1/4; 1/2 × 1/3; 5/6 + 1/4; 1/2 × 2/3; 2/6 + 2/4; 1/3 × 2/3; 1/6 + 3/8; 2/3 × 2/3; 3/8 + 4/6; 2/3 × 3/4; 2/6 + 5/8; 3/5 × 1/2; 2/9 + 2/6.
 
@@ -77,24 +77,24 @@ Per misconception (adaptive):
 
 | Misconception | Diagnosed correctly | Mean problems |
 |---|---|---|
-| Correct procedure | 100.0% | 5.4 |
+| Correct procedure | 96.7% | 6.0 |
 | Adds tops and adds bottoms | 100.0% | 3.0 |
 | Adds tops, keeps the larger bottom | 100.0% | 3.0 |
 | Adds tops, multiplies bottoms | 100.0% | 3.0 |
-| Common bottom, unchanged tops | 100.0% | 3.1 |
-| Common bottom before multiplying | 100.0% | 3.1 |
-| Cross-multiplies | 100.0% | 3.0 |
+| Common bottom, unchanged tops | 100.0% | 3.0 |
+| Common bottom before multiplying | 98.3% | 3.0 |
+| Cross-multiplies | 100.0% | 3.1 |
 
-Inconsistent students (adaptive, single wrong rules applied only some of the time, otherwise correct):
+Inconsistent students (adaptive, single wrong rules applied only some of the time, otherwise correct). The comparison is paired: each session is run once and scored under both stopping rules, so both rules see the same students and the same answers:
 
 | Applies rule | Stopping rule | Right | Wrong | Unknown | Wrong at ≥95% confidence | of which “No misconception found” | Mean problems |
 |---|---|---|---|---|---|---|---|
-| 90% | earlier rule: 3 before “No misconception found” | 97.5% | 2.5% | 0.0% | 2.5% | 2.5% | 3.3 |
-| 90% | app rule: 5 before “No misconception found” | 98.3% | 1.7% | 0.0% | 1.7% | 1.7% | 3.3 |
-| 70% | earlier rule: 3 before “No misconception found” | 90.0% | 9.2% | 0.8% | 9.2% | 9.2% | 4.0 |
-| 70% | app rule: 5 before “No misconception found” | 88.3% | 11.7% | 0.0% | 11.7% | 11.7% | 4.1 |
-| 50% | earlier rule: 3 before “No misconception found” | 55.8% | 41.7% | 2.5% | 41.7% | 41.7% | 4.9 |
-| 50% | app rule: 5 before “No misconception found” | 63.3% | 36.7% | 0.0% | 35.0% | 36.7% | 4.9 |
+| 90% | earlier rule: 3 before “No misconception found” | 99.2% | 0.8% | 0.0% | 0.8% | 0.8% | 3.3 |
+| 90% | app rule: 5 before “No misconception found” | 99.2% | 0.8% | 0.0% | 0.8% | 0.8% | 3.3 |
+| 70% | earlier rule: 3 before “No misconception found” | 80.8% | 19.2% | 0.0% | 19.2% | 19.2% | 4.3 |
+| 70% | app rule: 5 before “No misconception found” | 83.3% | 16.7% | 0.0% | 16.7% | 16.7% | 4.5 |
+| 50% | earlier rule: 3 before “No misconception found” | 58.3% | 40.8% | 0.8% | 39.2% | 40.8% | 5.0 |
+| 50% | app rule: 5 before “No misconception found” | 60.8% | 38.3% | 0.8% | 36.7% | 38.3% | 5.4 |
 
 Every pair of rules answers the fixed worksheet differently.
 
@@ -106,12 +106,12 @@ Same mark, different misconception (fixed worksheet): 4/10: add-across, add-tops
 
 | Strategy | Accuracy at stop | Mean problems asked | Accuracy after 5 problems | after 10 |
 |---|---|---|---|---|
-| Fixed worksheet | 95.8% | 6.7 | 92.2% | 93.9% |
-| Optimised fixed worksheet | 97.2% | 6.1 | 91.9% | 97.2% |
-| Random problems | 88.6% | 9.4 | 65.3% | 83.1% |
-| Adaptive | 99.4% | 4.2 | 98.1% | 99.4% |
+| Fixed worksheet | 95.8% | 6.6 | 94.4% | 95.0% |
+| Optimised fixed worksheet | 98.3% | 5.9 | 95.0% | 97.8% |
+| Random problems | 90.0% | 9.5 | 67.2% | 83.1% |
+| Adaptive | 99.2% | 4.3 | 97.2% | 100.0% |
 
-Adaptive accuracy by slip rate: 0: 100.0%, 0.05: 100.0%, 0.1: 98.3%.
+Adaptive accuracy by slip rate: 0: 100.0%, 0.05: 100.0%, 0.1: 97.5%.
 
 Optimised fixed worksheet order: 1.3  or  1.303; 0.45  or  0.6; 0.3  or  0.4; 0.07  or  0.5; 0.453  or  0.45; 0.8  or  0.75; 0.5  or  0.8; 0.09  or  0.1; 0.867  or  0.869; 1.35  or  1.4; 0.2  or  0.25; 0.6  or  0.07; 0.809  or  0.808; 0.9  or  0.69; 0.7  or  0.75.
 
@@ -119,23 +119,23 @@ Per misconception (adaptive):
 
 | Misconception | Diagnosed correctly | Mean problems |
 |---|---|---|
-| Understands place value | 98.3% | 5.6 |
-| Longer is larger | 100.0% | 4.3 |
-| Shorter is larger | 100.0% | 4.3 |
-| Reciprocal thinking | 100.0% | 3.4 |
-| Zero makes it small | 100.0% | 4.5 |
-| Money thinking | 98.3% | 3.4 |
+| Understands place value | 96.7% | 5.6 |
+| Longer is larger | 98.3% | 4.4 |
+| Shorter is larger | 100.0% | 4.2 |
+| Reciprocal thinking | 100.0% | 3.2 |
+| Zero makes it small | 100.0% | 4.6 |
+| Money thinking | 100.0% | 3.6 |
 
-Inconsistent students (adaptive, single wrong rules applied only some of the time, otherwise correct):
+Inconsistent students (adaptive, single wrong rules applied only some of the time, otherwise correct). The comparison is paired: each session is run once and scored under both stopping rules, so both rules see the same students and the same answers:
 
 | Applies rule | Stopping rule | Right | Wrong | Unknown | Wrong at ≥95% confidence | of which “No misconception found” | Mean problems |
 |---|---|---|---|---|---|---|---|
-| 90% | earlier rule: 3 before “No misconception found” | 97.0% | 3.0% | 0.0% | 3.0% | 2.0% | 4.2 |
-| 90% | app rule: 5 before “No misconception found” | 99.0% | 1.0% | 0.0% | 1.0% | 0.0% | 4.3 |
-| 70% | earlier rule: 3 before “No misconception found” | 76.0% | 21.0% | 3.0% | 20.0% | 16.0% | 6.7 |
-| 70% | app rule: 5 before “No misconception found” | 82.0% | 17.0% | 1.0% | 15.0% | 10.0% | 5.9 |
-| 50% | earlier rule: 3 before “No misconception found” | 41.0% | 50.0% | 9.0% | 48.0% | 41.0% | 7.1 |
-| 50% | app rule: 5 before “No misconception found” | 39.0% | 51.0% | 10.0% | 48.0% | 43.0% | 7.6 |
+| 90% | earlier rule: 3 before “No misconception found” | 97.0% | 3.0% | 0.0% | 3.0% | 0.0% | 4.6 |
+| 90% | app rule: 5 before “No misconception found” | 97.0% | 3.0% | 0.0% | 3.0% | 0.0% | 4.6 |
+| 70% | earlier rule: 3 before “No misconception found” | 67.0% | 30.0% | 3.0% | 28.0% | 20.0% | 5.8 |
+| 70% | app rule: 5 before “No misconception found” | 69.0% | 27.0% | 4.0% | 25.0% | 17.0% | 6.2 |
+| 50% | earlier rule: 3 before “No misconception found” | 38.0% | 54.0% | 8.0% | 50.0% | 49.0% | 6.8 |
+| 50% | app rule: 5 before “No misconception found” | 38.0% | 54.0% | 8.0% | 50.0% | 49.0% | 7.1 |
 
 Every pair of rules answers the fixed worksheet differently.
 

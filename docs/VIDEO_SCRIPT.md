@@ -20,7 +20,7 @@ Record at 1440×900. Hide the browser bookmarks bar. Speak slowly. Every click b
 "For students there's Detective. This pretend student has a hidden rule." Type 83-44, then 302-47, then 650-208. "Right answers tell me nothing. The wrong one does. The counter says only one rule still fits." Click "I know the rule: test me". "To win, I must predict the student's next three answers. If you can run someone's rule in your head, you understand it."
 
 **2:05 Evidence**
-"I tested it on simulated students with slips. For subtraction: 99.8% accuracy in 3.3 problems. Even the best fixed worksheet I could build needs 4.4. I also checked it against real student errors published by Magma Math: it explained one of the four most common wrong answers, so I added two rules, and it now explains three. That shows coverage, not accuracy. And here's where it falls short: students who only use their rule half the time often fool it, because a diagnostic tool has to say what it doesn't know."
+"On simulated students, it finds the subtraction rule in about three problems, with 99.8% accuracy. I also checked real errors published by Magma Math. It explained one of the top four, so I added two rules. Now it explains three. Its main weakness is students who switch between methods."
 
 **2:25 Close**
 "Bugspotter: a mark tells you how many. Bugspotter tells you why. It's free, it runs in the browser, and no student data leaves the page."
