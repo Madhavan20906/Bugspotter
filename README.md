@@ -40,6 +40,15 @@ The simulated student below borrows past zeros. Bugspotter doesn't know that. It
 2. **[Run a live diagnosis](https://madhavan20906.github.io/Bugspotter/#/diagnose?as=borrow-skip-zero)** and press **Answer as the simulated student** three times.
 3. **[Play Detective](https://madhavan20906.github.io/Bugspotter/#/detective?as=borrow-skip-zero)**. Ask `83-44`, then `302-47`, and work out the rule yourself.
 
+### For judges
+
+| Criterion | Where to look |
+|---|---|
+| **Problem clarity** | [The problem](#the-problem): two students, same mark, different wrong rules |
+| **Creativity** | [How it works](#how-it-works): every misconception is a program that runs, and the next problem is chosen to split the rules still in play. See also [what's new here, and what isn't](#whats-new-here-and-what-isnt) |
+| **Prototype quality** | The [live site](https://madhavan20906.github.io/Bugspotter/) with three topics and two modes, 20 passing tests, no build step, and a layout that works on phones |
+| **Evaluation and planning** | [Does it work?](#does-it-work): simulated students, a flaw found and fixed on fresh data, a check against real student errors, and the limits. The [study plan](WRITEUP.md#plan-for-a-real-study) is in the write-up |
+
 ## What you get
 
 ### For teachers: a diagnosis with its evidence
