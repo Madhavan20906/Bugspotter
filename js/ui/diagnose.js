@@ -45,7 +45,7 @@ export function diagnosePage(main, params) {
     if (!s.done && !s.current) s.current = nextProblem(s.dom, s.obs, s.dom.pool());
     if (!s.current) s.done = true;
 
-    const log = s.obs.length ? `<ol class="log">${s.obs.map(o => `<li><span>${problemHTML(s.dom, o.problem)}</span><span class="hand">${answerHTML(s.dom, o.answer, o.problem, true)}</span></li>`).join('')}</ol>` : '<p class="muted small">No answers yet. Every rule starts equally likely.</p>';
+    const log = s.obs.length ? `<ol class="log">${s.obs.map(o => `<li><span>${problemHTML(s.dom, o.problem)}</span><span class="hand">${answerHTML(s.dom, o.answer, o.problem, true)}</span></li>`).join('')}</ol>` : '<p class="muted small">No answers yet. Every single rule starts equally likely.</p>';
     const thinking = `<aside class="panel sheet" aria-live="polite"><h3>What Bugspotter thinks</h3>${s.obs.length ? beliefsHTML(s.dom, post) : '<p class="muted small">Waiting for the first answer.</p>'}<h3 style="margin-top:20px">Answers so far</h3>${log}</aside>`;
 
     if (s.done) {

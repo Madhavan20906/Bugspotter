@@ -16,7 +16,7 @@ export function reportHTML(dom, obs, post) {
     const near = post.filter(r => r.id !== UNKNOWN).slice(0, 3);
     return `<div class="report">
       <div class="diag"><h2>These answers don’t match any rule I know</h2>
-      <p>${wrong.length} of ${obs.length} answers are wrong, but no rule in the library, and no pair of rules, explains them. This might be a rule nobody has written down yet, or careless slips.</p>
+      <p>${wrong.length} of ${obs.length} answers are wrong, and no rule in the library fits the whole pattern well enough to name. This might be a rule nobody has written down yet, or careless slips.</p>
       <p>Ask the student to talk through one of the wrong answers out loud. That is the fastest way to see a new rule.</p></div>
       ${evidenceTable(dom, obs, byId(dom, near[0].id), 'Closest rule I know')}
       <section><h3>Closest matches</h3>${beliefsHTML(dom, post, 4)}</section></div>`;

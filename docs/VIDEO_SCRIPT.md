@@ -1,6 +1,6 @@
 # Demo video script (about 2.5 minutes)
 
-Record at 1440×900. Hide the browser bookmarks bar. Speak slowly. Every click below exists in the live site.
+Record at 1440×900. Hide the browser bookmarks bar. Speak slowly. Every click below exists in the live site. Open each page in its own tab first, so you never type an address on camera.
 
 **0:00 Home page (the problem)**
 "Meera and Tom both scored 3 out of 6. A gradebook says they need the same help. But look at their answers." Point at 83 − 44: Meera wrote 41, Tom wrote 49.
@@ -16,7 +16,7 @@ Record at 1440×900. Hide the browser bookmarks bar. Speak slowly. Every click b
 **1:15 The report (scroll slowly)**
 "It names the rule, redraws the student's pencil marks, and shows the evidence: every answer the rule predicted exactly. It explains why the rule makes sense to the student, gives a self-check they can do alone (add it back up), and names one problem that would confirm it."
 
-**1:40 Detective**
+**1:40 Detective (open `https://madhavan20906.github.io/Bugspotter/#/detective?as=borrow-skip-zero`, which fixes the hidden rule so this works every time)**
 "For students there's Detective. This pretend student has a hidden rule." Type 83-44, then 302-47, then 650-208. "Right answers tell me nothing. The wrong one does. The counter says only one rule still fits." Click "I know the rule: test me". "To win, I must predict the student's next three answers. If you can run someone's rule in your head, you understand it."
 
 **2:05 Evidence (scroll to "Students who use their rule only sometimes")**

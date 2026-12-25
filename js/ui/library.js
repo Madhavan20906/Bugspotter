@@ -26,6 +26,8 @@ export function libraryPage(main) {
       }).join('')}</div></section>`).join('')}
     <section><h2>References</h2><ul class="small">
       <li>Brown, J. S., &amp; Burton, R. R. (1978). Diagnostic models for procedural bugs in basic mathematical skills. <i>Cognitive Science</i>, 2(2), 155–192.</li>
+      <li>Burton, R. R. (1982). Diagnosing bugs in a simple procedural skill. In D. Sleeman &amp; J. S. Brown (Eds.), <i>Intelligent Tutoring Systems</i>. Academic Press.</li>
+      <li>Feldman, M. Q., et al. (2018). Automatic diagnosis of students’ misconceptions in K-8 mathematics. <i>CHI 2018</i>.</li>
       <li>VanLehn, K. (1990). <i>Mind Bugs: The Origins of Procedural Misconceptions</i>. MIT Press.</li>
       <li>Resnick, L. B., et al. (1989). Conceptual bases of arithmetic errors: The case of decimal fractions. <i>Journal for Research in Mathematics Education</i>, 20(1), 8–27.</li>
       <li>Steinle, V., &amp; Stacey, K. (1998). The incidence of misconceptions of decimal notation amongst students in grades 5 to 10. <i>MERGA</i>.</li>

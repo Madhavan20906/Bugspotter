@@ -1,51 +1,294 @@
-# Bugspotter
+<div align="center">
 
-**Find the consistent wrong rule behind a student's maths mistakes.**
+# ✓ Bugspotter
 
-Two students can earn the same mark for completely different reasons. Bugspotter treats each known misconception as a procedure that runs. It works out which rule reproduces a student's exact answers, redraws the working that rule produces, and picks the next problem that best tells the remaining rules apart.
+### Same mark. Different reasons.
 
-**Live:** https://madhavan20906.github.io/Bugspotter/ · **Write-up:** [WRITEUP.md](WRITEUP.md) · **Evaluation:** [docs/EVAL.md](docs/EVAL.md)
+**Bugspotter finds the consistent wrong rule behind a student's maths mistakes.**
 
-Built for ConstructEd 2026 (Understand and Diagnose).
+[**▶ Try it live**](https://madhavan20906.github.io/Bugspotter/) · [Write-up](WRITEUP.md) · [Full evaluation](docs/EVAL.md)
 
-## What's inside
+*No sign-up, no install. Student answers never leave the browser.*
+<br>Built for ConstructEd 2026 · Understand and Diagnose
 
-- **Diagnose:** run a live adaptive session or enter a finished worksheet. You get a report with the most likely rule, the student's working redrawn, an evidence table, why the rule makes sense to the student, how to fix it, a self-check, and a problem that would confirm the diagnosis.
-- **Detective:** for students. Find a pretend student's hidden rule, then prove it by predicting their next three answers.
-- **Bug library:** 64 executable wrong rules: 53 for multi-digit subtraction (13 single bugs and 40 two-bug combinations), 6 for fraction addition and multiplication, and 5 for decimal comparison. The correct procedure for each topic is modelled too. Most come from Brown & Burton (1978), VanLehn (1990), Resnick et al. (1989), Steinle & Stacey (1998) and Ni & Zhou (2005). Two were added after checking real student errors published by Magma Math (2025).
-- **Evidence:** accuracy and problems needed on simulated students, compared across a hand-written worksheet, an optimised fixed worksheet, random problems and adaptive choice. It also covers students who use their rule only sometimes, false alarms, a check against real student errors published by Magma Math, and where it falls short.
+<a href="https://madhavan20906.github.io/Bugspotter/"><img src="docs/images/home.png" width="860" alt="Meera and Tom both score 3 out of 6. Bugspotter names a different wrong rule for each and redraws their working."></a>
 
-## Run it
+</div>
 
-No build step and no dependencies. Serve the folder with any static server:
+## The problem
 
-```sh
-python -m http.server 8000   # then open http://localhost:8000
-npm test                     # engine tests (Node 20+)
-npm run eval                 # regenerates docs/eval.json and docs/EVAL.md (about 6 minutes)
-```
+Meera and Tom both score **3 out of 6**. The gradebook says they need the same help. Now look at one answer:
+
+| | 83 − 44 | What they are really doing | What would help |
+|---|---|---|---|
+| **Meera** | 41 | Takes the smaller digit from the larger in every column | Check by adding: 41 + 44 is not 83 |
+| **Tom** | 49 | Borrows ten, but never pays it back | Ask "where did the extra ten come from?" |
+
+Neither is careless. Each is following a rule perfectly, and the rule is wrong. More practice makes them faster at it.
+
+**A mark tells you how many. Bugspotter tells you why.**
+
+## See it work
+
+The simulated student below borrows past zeros. Bugspotter doesn't know that. It chooses each problem to split the rules that are still possible, and has the answer after three.
+
+<p align="center"><img src="docs/images/session.gif" width="760" alt="A live session. After one answer two rules are tied at 46 percent. After three, Borrows past the zero is above 99 percent."></p>
+
+### Try it in 60 seconds
+
+1. **[Open the home page](https://madhavan20906.github.io/Bugspotter/)** and press **Find each student's rule**.
+2. **[Run a live diagnosis](https://madhavan20906.github.io/Bugspotter/#/diagnose?as=borrow-skip-zero)** and press **Answer as the simulated student** three times.
+3. **[Play Detective](https://madhavan20906.github.io/Bugspotter/#/detective?as=borrow-skip-zero)**. Ask `83-44`, then `302-47`, and work out the rule yourself.
+
+## What you get
+
+### For teachers: a diagnosis with its evidence
+
+Run a live session, or type in a worksheet the student has already finished.
+
+<p align="center"><img src="docs/images/report.png" width="760" alt="A diagnosis report with the rule, the student's working beside the correct working, an evidence table and what to do next."></p>
+
+- **The rule**, in plain words, with a confidence level
+- **The student's working, redrawn** beside the correct working, with the wrong column highlighted
+- **The evidence:** what the student wrote against what the rule predicts
+- **Why it makes sense to the student**, so the conversation starts from their thinking
+- **What to do next:** a fix, a self-check, and one problem that would confirm the diagnosis
+
+It also knows when not to answer:
+
+| Situation | What it says |
+|---|---|
+| The problems were too easy to tell | "Not enough evidence yet", plus the best problem to ask next |
+| Nothing in the library fits | "These answers don't match any rule I know" |
+| The student switches between methods | "Used only some of the time", with a count |
+| Two rules are close | "Not certain yet", plus a problem that separates them |
+
+### For students: Detective
+
+A pretend student has a hidden wrong rule. Ask questions, form a theory, then prove it by **predicting their next three answers**. If you can run someone's rule in your head, you understand it. Mistakes become something to investigate, not something to hide.
+
+<p align="center"><img src="docs/images/detective.png" width="760" alt="Detective mode. A notebook of three answers, and a note that only one wrong rule still fits."></p>
 
 ## How it works
 
+**Every misconception is a program that runs.** "Smaller from larger" isn't a label in a database. It is a version of column subtraction with one step changed, so it produces an exact answer, and pencil marks, for any problem.
+
+```mermaid
+flowchart LR
+    A[Student answers<br>a problem] --> B[All wrong rules for<br>the topic answer it too]
+    B --> C[Bayesian update:<br>which rule fits best?]
+    C --> D{Sure enough?}
+    D -- No --> E[Pick the problem that<br>best splits what is left]
+    E --> A
+    D -- Yes --> F[Report: rule, working,<br>evidence, next step]
 ```
-js/engine/core.js          Bayesian diagnosis, slips, sometimes-used rules, "unknown pattern", information-gain problem choice
-js/engine/subtraction.js   column machine; each bug is a set of overrides, so it also yields a pencil-mark trace
-js/engine/fractions.js     fraction rules, answers compared by value
-js/engine/decimals.js      decimal comparison rules
-js/ui/*                    pages: diagnose, report, detective, library, evidence
-scripts/eval.mjs           simulated-student evaluation
+
+1. **Predict.** Each rule answers every problem the student has seen.
+2. **Score.** A rule gains probability when it reproduces the student's exact answer. The model allows for careless slips (8%), rules used only some of the time, and patterns it doesn't know.
+3. **Choose.** The next problem is the one expected to remove the most uncertainty. `96 − 53` tells you almost nothing, because nearly every rule gets it right. `2101 − 503` splits the field.
+4. **Stop.** It names a wrong rule at 95% probability after at least 3 problems. "No misconception found" needs at least 5. A session never runs past 15.
+
+There is no language model in the product. Every diagnosis can be traced to rules you can read.
+
+<details>
+<summary><b>The maths</b></summary>
+<br>
+
+For a rule $h$ and answers $a_1 \dots a_n$, with slip rate $\varepsilon = 0.08$ and a small probability $w$ for any particular wrong answer:
+
+$$P(h \mid a) \propto P(h) \prod_i \begin{cases} 1-\varepsilon & \text{if } h \text{ predicts } a_i \\ \varepsilon\, w & \text{otherwise} \end{cases}$$
+
+Each single rule also has a "sometimes" version. Where the rule and the correct method disagree, the student uses the rule with probability $c$ and the correct method with probability $1-c$, for $c \in \{0.35, 0.65\}$. That version gets 10% of the rule's prior.
+
+The next problem $q$ minimises the expected entropy of the posterior, where $g$ ranges over the groups of rules that would give the same answer:
+
+$$q^* = \arg\min_q \sum_{g} P(g)\, H(h \mid g)$$
+
+Code: [`js/engine/core.js`](js/engine/core.js)
+
+</details>
+
+## The library: 64 wrong rules
+
+| Topic | Wrong rules |
+|---|---|
+| Multi-digit subtraction | 53 (13 single rules and 40 two-rule combinations) |
+| Adding and multiplying fractions | 6 |
+| Comparing decimals | 5 |
+
+<details>
+<summary><b>See all 24 single rules, with an example of each</b></summary>
+<br>
+
+**Subtraction**
+
+| Rule | Problem | Student writes | Correct |
+|---|---|---|---|
+| Smaller from larger | 83 − 44 | 41 | 39 |
+| Borrows but forgets to pay back | 83 − 44 | 49 | 39 |
+| Borrows past the zero | 102 − 39 | 33 | 63 |
+| Borrow stops at the zero | 102 − 39 | 163 | 63 |
+| Zero becomes ten | 102 − 39 | 73 | 63 |
+| 0 − N = N | 50 − 23 | 33 | 27 |
+| 0 − N = 0 | 50 − 23 | 30 | 27 |
+| N − 0 = 0 | 885 − 205 | 600 | 680 |
+| Can't take, write 0 | 83 − 44 | 40 | 39 |
+| Stops when the bottom number runs out | 647 − 45 | 2 | 602 |
+| Always borrows from the far left | 562 − 3 | 469 | 559 |
+| Adds instead of subtracting | 647 − 45 | 692 | 602 |
+| Forgets to pay back once | 431 − 163 | 278 | 268 |
+
+**Fractions**
+
+| Rule | Problem | Student's answer (simplified) | Correct |
+|---|---|---|---|
+| Adds tops and adds bottoms | 1/2 + 1/3 | 2/5 | 5/6 |
+| Adds tops, keeps the larger bottom | 1/2 + 1/3 | 2/3 | 5/6 |
+| Adds tops, multiplies bottoms | 1/2 + 1/3 | 1/3 | 5/6 |
+| Common bottom, unchanged tops | 1/2 + 1/3 | 1/3 | 5/6 |
+| Common bottom before multiplying | 1/2 × 1/3 | 1 | 1/6 |
+| Cross-multiplies | 1/2 × 1/3 | 3/2 | 1/6 |
+
+Two of these agree on 1/2 + 1/3. That is why choosing the next problem matters.
+
+**Decimals: which is larger?**
+
+| Rule | Problem | Student picks | Correct |
+|---|---|---|---|
+| Longer is larger | 0.45 or 0.6 | 0.45 | 0.6 |
+| Shorter is larger | 0.453 or 0.45 | 0.45 | 0.453 |
+| Reciprocal thinking | 0.3 or 0.4 | 0.3 | 0.4 |
+| Zero makes it small | 0.45 or 0.6 | 0.45 | 0.6 |
+| Money thinking | 0.453 or 0.45 | "they're equal" | 0.453 |
+
+</details>
+
+## Does it work?
+
+> **These are simulated students. Bugspotter has not been tested in a classroom yet.** The results show that the engine finds rules it knows. They don't show how common those rules are in real students.
+
+Each rule was given to 20 simulated students at each of three slip rates (0%, 5% and 10%). To keep the comparison fair, I built the best fixed worksheet I could and used the same inference for both.
+
+| Topic | Best fixed worksheet | **Bugspotter** |
+|---|---|---|
+| Subtraction | 99.9% right in 4.5 problems | **99.8% in 3.3** |
+| Fractions | 99.3% in 4.0 | **99.8% in 4.0** |
+| Decimals | 96.9% in 7.9 | **99.7% in 5.3** |
+
+Choosing problems for each student helps in subtraction and decimals. In fractions it makes no real difference.
+
+### The flaw I found, and fixed
+
+My first engine assumed students always follow their rule. When simulated students used theirs only **half the time**, it often announced "No misconception found", with confidence. So I taught it about rules used only sometimes, tuned that on one batch of students, and tested on a fresh one:
+
+| Rule used half the time | Right, before | **Right, now** | Confidently wrong, before | **Confidently wrong, now** |
+|---|---|---|---|---|
+| Subtraction | 49% | **99%** | 19% | **1%** |
+| Fractions | 58% | **95%** | 39% | **5%** |
+| Decimals | 37% | **83%** | 52% | **12%** |
+
+### Checked against real mistakes
+
+Magma Math published the most common wrong answers to 431 − 163, from 2,457 student solutions. My library explained one of the top four. I added two rules, and it now explains three. I added them *after* seeing the data, so this shows coverage, not accuracy.
+
+### Where it falls short
+
+- **Guessing on decimals.** A student who guesses gets a wrong rule at 95% confidence or more in 65% of simulated sessions, because there are only three possible answers. In subtraction and fractions it was 0%.
+- **Clearing a student takes longer.** Someone with no misconception needs about 8 to 10 problems.
+- **Three wrong rules at once** aren't modelled. It usually names some of them.
+- **It only knows its library.** New misconceptions can be flagged, not named.
+
+Every simulated-student number here comes from [docs/EVAL.md](docs/EVAL.md), and you can regenerate them with `npm run eval`.
+
+## What's new here, and what isn't
+
+The core idea is nearly fifty years old, and it deserves credit. **BUGGY** (Brown & Burton, 1978) modelled bugs as procedures and turned diagnosing them into a game. **DEBUGGY** (Burton) diagnosed subtraction automatically. **Feldman et al. (2018)** generated buggy procedures from student work. **Eedi** links multiple-choice options to misconceptions.
+
+Bugspotter combines these things in one free web page:
+
+- Students write their own answers, with no options to hint at the mistake
+- The report redraws the *working*, not only the label
+- It handles slips, rules used only sometimes, and rules it doesn't know
+- One engine covers three topics, for teachers and students
+
+## Privacy and accessibility
+
+- **Private by design.** No account, server, cookies or analytics. Answers stay in the browser tab and are gone when it closes. The page does load its fonts from Google Fonts.
+- **Describes rules, not children.** Reports name what the student *did* and always show the evidence.
+- **Usable by more people.** Atkinson Hyperlegible type, full keyboard use, visible focus, screen-reader labels, reduced-motion support, and a layout that works on phones.
+
+## Run it yourself
+
+There are no dependencies and no build step.
+
+```sh
+git clone https://github.com/Madhavan20906/Bugspotter.git
+cd Bugspotter
+python3 -m http.server 8000    # open http://localhost:8000
 ```
 
-Everything runs in the browser. No student data leaves the page.
+With Node 20 or newer:
 
-## Earlier work
+```sh
+npm test        # 17 tests, about a second
+npm run eval    # rebuilds docs/eval.json and docs/EVAL.md, about 6 minutes
+```
 
-Executable bugs come from Brown & Burton's BUGGY (1978) and Burton's DEBUGGY (1982). [WRITEUP.md](WRITEUP.md) says what Bugspotter adds.
+The tests check that every rule reproduces its known answers, that all 64 wrong rules can be recovered, that one slip doesn't turn a correct student into a "buggy" one, and that the report never gives an all-clear without evidence.
+
+## Project map
+
+```
+index.html                 page shell
+css/app.css                the exercise-book look
+js/app.js                  routing and the home page
+js/engine/core.js          diagnosis, stopping rule, choosing the next problem
+js/engine/subtraction.js   column subtraction machine, its rules and pencil marks
+js/engine/fractions.js     fraction rules
+js/engine/decimals.js      decimal rules
+js/engine/domains.js       puts the three topics together
+js/ui/                     diagnose, report, detective, library, evidence
+scripts/eval.mjs           the simulated-student evaluation
+tests/engine.test.mjs      17 tests
+docs/EVAL.md, eval.json    evaluation results
+docs/VIDEO_SCRIPT.md       demo video script
+WRITEUP.md                 the hackathon write-up
+```
+
+### Add a misconception
+
+A new rule is one entry. This is a real one from [`fractions.js`](js/engine/fractions.js), with its text shortened:
+
+```js
+H('add-across', 'Adds tops and adds bottoms',
+  on('+', ({ a, b, c, d }) => F(a + c, b + d)),   // the wrong rule, as code
+  'For a/b + c/d writes (a + c)/(b + d).',        // what it does
+  'A fraction looks like two whole numbers…',     // why it makes sense to the student
+  'Estimate first: 1/2 + 1/3 should be more than 1/2…')   // how to help
+```
+
+Diagnosis, problem choice, Detective and the library page pick it up automatically. Add its worked step to `js/ui/render.js` so the report can draw it.
+
+## What's next
+
+1. **Test with real students.** The [write-up](WRITEUP.md#plan-for-a-real-study) has the plan: compare its diagnoses with a teacher's, then check whether targeted help works better than re-teaching.
+2. **Detect guessing** on decimals.
+3. **Class view:** group students by misconception instead of by mark.
+4. **Collect unknown patterns** so teachers can name new rules.
+
+## References
+
+- Brown & Burton (1978). Diagnostic models for procedural bugs in basic mathematical skills. *Cognitive Science*, 2(2).
+- Burton (1982). Diagnosing bugs in a simple procedural skill. In *Intelligent Tutoring Systems*. Academic Press.
+- VanLehn (1990). *Mind Bugs: The Origins of Procedural Misconceptions*. MIT Press.
+- Feldman et al. (2018). Automatic diagnosis of students' misconceptions in K-8 mathematics. *CHI 2018*.
+
+The decimal, fraction and real-student sources are in the [write-up](WRITEUP.md#references).
 
 ## AI use
 
-Built with Claude Code as a coding assistant. The product itself uses no language model. Diagnosis is transparent inference over hand-written rules.
+I built Bugspotter with Claude Code as a coding assistant for the engine, interface, tests, evaluation and drafting. The product itself uses no language model.
 
 ## Licence
 
-MIT
+[MIT](LICENSE)

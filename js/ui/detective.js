@@ -12,9 +12,12 @@ export function detectivePage(main, params) {
   const s = { dom: domains[params.get('topic')] || domains.subtraction, hidden: null, probes: [], phase: 'probe', tests: [], verdict: null, attempts: 0 };
 
   const singles = () => s.dom.hypotheses.filter(h => h.id !== 'correct' && !h.parts);
+  // ?as=<rule id> fixes the first student's rule, so a lesson or demo can be repeated. After that it is random.
+  let fixed = params.get('as');
   const start = () => {
     const list = singles();
-    s.hidden = list[Math.floor(Math.random() * list.length)];
+    s.hidden = list.find(h => h.id === fixed) || list[Math.floor(Math.random() * list.length)];
+    fixed = null;
     s.probes = []; s.phase = 'probe'; s.tests = []; s.verdict = null; s.attempts = 0;
     render();
   };

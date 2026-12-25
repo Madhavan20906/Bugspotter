@@ -32,7 +32,7 @@ Everything runs in the browser, with no account, and no student answers leave th
 
 Bugspotter builds on earlier work:
 
-- **BUGGY** (Brown & Burton, 1978) introduced executable bugs and a game where teachers worked out a simulated student's bug. **DEBUGGY** (Burton, 1982) diagnosed subtraction bugs automatically.
+- **BUGGY** (Brown & Burton, 1978) introduced executable bugs and a game where students and student teachers worked out a simulated student's bug. **DEBUGGY** (Burton, 1982) diagnosed subtraction bugs automatically.
 - **Feldman et al. (2018)** generated buggy procedures automatically from student work.
 - **Eedi** links each wrong option in a multiple-choice question to a misconception.
 

@@ -43,7 +43,7 @@ export async function evidencePage(main) {
   main.innerHTML = `
     <div class="page-head">
       <h1>Does it work?</h1>
-      <p class="lede">I tested Bugspotter on simulated students. Each one follows a known rule from the library, with slips mixed in at 0%, 5% or 10% of answers. The question: does the engine name the right rule, and how many problems does it need?</p>
+      <p class="lede">I tested Bugspotter on simulated students. Each one follows a known rule from the library, with slips mixed in at 0%, 5% or 10% of answers. A second test uses students who follow their rule only sometimes. The question: does the engine name the right rule, and how many problems does it need?</p>
       <p class="muted small">${e.n} simulated students per rule per slip rate, seed ${e.seed}, ${e.generated}. Reproduce it with <code>npm run eval</code>. Full numbers are in <a href="docs/EVAL.md">EVAL.md</a>.</p>
     </div>
     <div class="stat-row">
