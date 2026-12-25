@@ -48,7 +48,7 @@ To win, predict the student's next three answers: not the correct ones, theirs. 
 
 Case cracked. A wrong answer becomes something to investigate, not something to hide.
 
-Behind it all are 64 wrong rules, built from published research. Each one is a small program that runs.
+Behind it all are 64 wrong rules, most from published research. Each one is a small program that runs.
 
 I tested it on simulated students, slips included.
 
@@ -56,7 +56,7 @@ It needs fewer problems than the best fixed worksheet: 4.2 against 5.5.
 
 The same engine scores every method. Only the choice of problems changes.
 
-Testing exposed a flaw: students who use a rule only half the time. Accuracy went from 49 to 99 percent. Decimals improved too, but they're still weaker.
+Testing exposed a flaw: students who use a rule only half the time. In subtraction, accuracy went from 49 to 99 percent. Decimals improved too, but they're still weaker.
 
 On real errors from Magma Math, it explained one of the top four. I added two rules, and now it explains three. That shows coverage, not accuracy.
 
