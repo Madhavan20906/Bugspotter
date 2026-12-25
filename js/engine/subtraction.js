@@ -146,6 +146,9 @@ const parse = s => {
 // Covers no-borrow, simple borrow, borrow across zeros, shorter bottom, N−0 and 0−N.
 export const fixedTest = ['647-45', '885-205', '83-44', '8305-3', '50-23', '562-3', '742-136', '106-70', '716-598', '1564-887', '6591-2697', '102-39', '9007-6880', '4015-607', '311-214'].map(parse);
 
+// The home page's six problems. 742 − 186 borrows twice, which separates “forgets to pay back” from “forgets once”.
+export const HOME_SHEET = ['96-53', '83-44', '647-45', '742-186', '768-325', '50-23'].map(parse);
+
 function generate(r) {
   const n = int(r, 2, 4);
   let top = '';

@@ -1,7 +1,8 @@
 // The diagnosis report: what rule, the evidence, the working, and what to do next.
-import { UNKNOWN, exposers, predict, separator } from '../engine/core.js';
+import { UNKNOWN, exposers, nextProblem, predict, separator } from '../engine/core.js';
 import { answerHTML, beliefsHTML, esc, pctOf, problemHTML, workHTML } from './render.js';
 
+const SURE = 0.8; // below this the report asks for one more problem instead of giving a verdict
 const byId = (dom, id) => dom.hypotheses.find(h => h.id === id);
 
 export function reportHTML(dom, obs, post) {
@@ -23,10 +24,28 @@ export function reportHTML(dom, obs, post) {
 
   const h = byId(dom, top.id);
   if (h.id === 'correct') {
+    const n = wrong.length;
+    // Rules that would have produced at least one of the wrong answers. Never claim there are none without checking.
+    const fits = dom.hypotheses.filter(x => x.id !== 'correct' && !x.parts)
+      .map(x => ({ x, k: wrong.filter(o => dom.equal(predict(x, o.problem), o.answer)).length }))
+      .filter(f => f.k).sort((a, b) => b.k - a.k);
+    const slips = !n ? 'Every answer matches the correct procedure.'
+      : fits.length ? `${n} wrong answer${n > 1 ? 's' : ''}. “${esc(fits[0].x.name)}” would give ${n === 1 ? 'that answer' : `${fits[0].k} of them`}, but the student got other problems right that this rule gets wrong.`
+      : `${n} wrong answer${n > 1 ? 's' : ''}, and no single rule in the library predicts ${n > 1 ? 'any of them' : 'it'}.`;
+    if (top.p < SURE) {
+      const next = nextProblem(dom, obs, pool);
+      const rival = post.find(r => r.id !== 'correct' && r.id !== UNKNOWN);
+      return `<div class="report">
+      <div class="diag"><p class="muted">No diagnosis yet</p><h2 class="name">Not enough evidence yet</h2>
+      <p>${slips} These problems can’t rule out a wrong rule: “${esc(byId(dom, rival.id).name)}” is still possible.</p></div>
+      ${next ? `<div class="callout"><p><strong>Ask this next:</strong> ${problemHTML(dom, next)}. It does the most to separate the rules that are left. The correct answer is <span class="hand">${answerHTML(dom, predict(correct, next), next)}</span>.</p></div>` : ''}
+      ${evidenceTable(dom, obs, h, 'Correct procedure gives')}
+      <section><h3>Still possible</h3>${beliefsHTML(dom, post, 5)}</section></div>`;
+    }
     return `<div class="report">
       <div class="diag"><p class="muted">Diagnosis</p><h2 class="name">No misconception found</h2>
-      <p>${wrong.length ? `${wrong.length} wrong answer${wrong.length > 1 ? 's' : ''}, but no rule predicts ${wrong.length > 1 ? 'them' : 'it'}. That looks like a slip, not a misunderstanding.` : 'Every answer matches the correct procedure.'} Confidence: ${pctOf(top.p)}.</p></div>
-      ${evidenceTable(dom, obs, h, 'Correct answer')}
+      <p>${slips}${n ? ' A slip is the likelier explanation.' : ''} Confidence: ${pctOf(top.p)}.</p></div>
+      ${evidenceTable(dom, obs, h, 'Correct procedure gives')}
       <section><h3>Other rules considered</h3>${beliefsHTML(dom, post, 4)}</section></div>`;
   }
 
@@ -34,7 +53,11 @@ export function reportHTML(dom, obs, post) {
   const shown = obs.find(o => !dom.equal(predict(correct, o.problem), o.answer) && dom.equal(predict(h, o.problem), o.answer)) || obs[0];
   const proof = exposers(dom, h.id, pool).filter(p => !asked.has(dom.problemKey(p))).sort((a, b) => dom.cost(a) - dom.cost(b))[0];
   const runnerUp = post.find(r => r.id !== h.id && r.id !== UNKNOWN);
-  const unsure = top.p < 0.8 && runnerUp;
+  const unsure = top.p < SURE && runnerUp;
+  // Problems where this rule and the correct method disagree show how often the student really uses the rule.
+  const exposing = obs.filter(o => !dom.equal(predict(h, o.problem), predict(correct, o.problem)));
+  const used = exposing.filter(o => dom.equal(predict(h, o.problem), o.answer)).length;
+  const sometimes = top.sometimes > 0.5;
   const sep = unsure ? separator(dom, h.id, runnerUp.id, pool.filter(p => !asked.has(dom.problemKey(p)))) : null;
   const parts = h.parts ? h.parts.map(id => byId(dom, id)) : [h];
 
@@ -43,6 +66,7 @@ export function reportHTML(dom, obs, post) {
       <p class="muted">${unsure ? 'Leaning towards' : 'Most likely rule'} (${pctOf(top.p)} confident after ${obs.length} problems)</p>
       <h2 class="name">${esc(h.name)}</h2>
       ${parts.map(x => `<p>${esc(x.rule)}</p>`).join('')}
+      ${sometimes ? `<p><strong>Used only some of the time.</strong> ${exposing.length} of these problems can reveal the rule, and the student used it on ${used}. They may already half-know the correct method, so ask what made them choose differently each time.</p>` : ''}
     </div>
     ${unsure && sep ? `<div class="callout"><p><strong>Not certain yet.</strong> To tell “${esc(h.name)}” from “${esc(byId(dom, runnerUp.id).name)}”, ask ${problemHTML(dom, sep)}. The first rule gives <span class="hand">${answerHTML(dom, predict(h, sep), sep)}</span>, the second gives <span class="hand">${answerHTML(dom, predict(byId(dom, runnerUp.id), sep), sep)}</span>.</p></div>` : ''}
     <section class="cards" style="margin-top:0">
@@ -54,7 +78,7 @@ export function reportHTML(dom, obs, post) {
     <section style="margin-top:0"><h3>What to do next</h3>
       ${parts.map(x => `<p>${esc(x.fix)}</p>`).join('')}
       <div class="callout"><p>Let the student catch it themselves. ${esc(dom.check(shown.problem, shown.answer))}</p></div>
-      ${proof ? `<p>To confirm it, give them ${problemHTML(dom, proof)}. If this is the rule, they will write <span class="hand">${answerHTML(dom, predict(h, proof), proof)}</span>. The correct answer is <span class="hand">${answerHTML(dom, predict(correct, proof), proof)}</span>.</p>` : ''}
+      ${proof ? `<p>To confirm it, give them ${problemHTML(dom, proof)}. If they use this rule on it, they will write <span class="hand">${answerHTML(dom, predict(h, proof), proof)}</span>. The correct answer is <span class="hand">${answerHTML(dom, predict(correct, proof), proof)}</span>.</p>` : ''}
     </section>
     <section style="margin-top:0"><h3>Every rule considered</h3>${beliefsHTML(dom, post, 5)}<p class="small muted">${dom.hypotheses.length - 1} wrong rules, the correct procedure and an “unknown pattern” option were run on every answer. Sources: ${esc(dom.source)}.</p></section>
   </div>`;

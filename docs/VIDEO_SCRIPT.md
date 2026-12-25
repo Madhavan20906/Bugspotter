@@ -11,7 +11,7 @@ Record at 1440×900. Hide the browser bookmarks bar. Speak slowly. Every click b
 
 **0:50 Diagnose: choose "Simulated: Borrows past the zero", Live session**
 "Here's a live session. Watch the bars on the right. Each problem is chosen to split the rules that are still possible." Click "Answer as the simulated student" three times.
-"Three problems, and it's sure. The hand-written worksheet needs about eleven."
+"Three problems, and it's sure. The best fixed worksheet I could build needs four or five."
 
 **1:15 The report (scroll slowly)**
 "It names the rule, redraws the student's pencil marks, and shows the evidence: every answer the rule predicted exactly. It explains why the rule makes sense to the student, gives a self-check they can do alone (add it back up), and names one problem that would confirm it."
@@ -19,8 +19,8 @@ Record at 1440×900. Hide the browser bookmarks bar. Speak slowly. Every click b
 **1:40 Detective**
 "For students there's Detective. This pretend student has a hidden rule." Type 83-44, then 302-47, then 650-208. "Right answers tell me nothing. The wrong one does. The counter says only one rule still fits." Click "I know the rule: test me". "To win, I must predict the student's next three answers. If you can run someone's rule in your head, you understand it."
 
-**2:05 Evidence**
-"On simulated students, it finds the subtraction rule in about three problems, with 99.8% accuracy. I also checked real errors published by Magma Math. It explained one of the top four, so I added two rules. Now it explains three. Its main weakness is students who switch between methods."
+**2:05 Evidence (scroll to "Students who use their rule only sometimes")**
+"I tested it on simulated students, and that exposed a flaw. When a student used their rule only half the time, my first engine got subtraction right just 49% of the time. I fixed the model and tested on fresh students: now it's 99%. It hasn't been tested with real students yet. That's the next step."
 
 **2:25 Close**
 "Bugspotter: a mark tells you how many. Bugspotter tells you why. It's free, it runs in the browser, and no student data leaves the page."

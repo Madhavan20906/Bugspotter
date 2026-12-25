@@ -66,7 +66,8 @@ export async function evidencePage(main) {
       <ul>
         <li><strong>Students with three bugs at once.</strong> The library holds single bugs and pairs. Of ${c.total} simulated three-bug students whose answers match nothing modelled, Bugspotter said “a pattern I don’t recognise” for ${c.unknown}, named some of their real bugs for ${c.partial}, and named something unrelated for ${c.other}.</li>
         <li><strong>Comparing decimals gives less to go on.</strong> Each answer is one of three choices, so a slip looks more like a rule. At 10% slips, adaptive accuracy for decimals is ${pct(e.domains.decimals.strategies.adaptive.bySlip['0.1'])}, against ${pct(e.domains.decimals.strategies.adaptive.bySlip['0'])} with no slips.</li>
-        <li><strong>Simulated, not real.</strong> These students follow their rule perfectly apart from slips. Real students switch between rules and invent new ones. The numbers show that the engine recovers a rule it knows. They don’t show how often real students hold each rule. The classroom study in the write-up is designed to measure that.</li>
+        <li><strong>Guessing on decimals.</strong> A student who guesses every decimal comparison is given a wrong rule at 95% confidence or more in ${pct(e.domains.decimals.falseAlarms.guessing.ruleConfident / e.domains.decimals.falseAlarms.guessing.total)} of simulated sessions. In subtraction and fractions, where answers are open-ended, that figure is ${pct(e.domains.subtraction.falseAlarms.guessing.ruleConfident / e.domains.subtraction.falseAlarms.guessing.total)} and ${pct(e.domains.fractions.falseAlarms.guessing.ruleConfident / e.domains.fractions.falseAlarms.guessing.total)}.</li>
+        <li><strong>Simulated, not real.</strong> Every simulated student holds a rule the library already knows. Real students switch between rules and invent new ones. The numbers show that the engine recovers a rule it knows. They don’t show how often real students hold each rule. The classroom study in the write-up is designed to measure that.</li>
         <li><strong>Only rules in the library.</strong> A misconception nobody has written down yet can’t be named. It can only be flagged as unknown, which is why the report says so instead of guessing.</li>
       </ul>
     </section>`;
@@ -98,13 +99,16 @@ function realErrors() {
 
 // Students who apply their rule only some of the time, from scripts/eval.mjs.
 function inconsistent(e) {
-  const rows = Object.entries(e.domains).flatMap(([id, d]) => Object.entries(d.inconsistent.min3).map(([c, t]) => {
-    const m5 = d.inconsistent.min5[c];
-    return `<tr><td>${esc(domains[id].short)}</td><td>${Math.round(c * 100)}%</td><td>${pct(t.right / t.total)}</td><td>${pct(t.unknown / t.total)}</td><td>${pct(t.wrongConfident / t.total)}</td><td>${pct(m5.right / m5.total)}</td><td>${pct(m5.wrongConfident / m5.total)}</td></tr>`;
+  const rows = Object.entries(e.domains).flatMap(([id, d]) => Object.entries(d.inconsistent.now).sort((a, b) => b[0] - a[0]).map(([c, t]) => {
+    const b = d.inconsistent.before[c];
+    return `<tr><td>${esc(domains[id].short)}</td><td>${Math.round(c * 100)}%</td><td>${pct(b.right / b.total)}</td><td><strong>${pct(t.right / t.total)}</strong></td><td>${pct(b.wrongConfident / b.total)}</td><td><strong>${pct(t.wrongConfident / t.total)}</strong></td><td>${(b.problems / b.total).toFixed(1)}</td><td>${(t.problems / t.total).toFixed(1)}</td></tr>`;
   })).join('');
-  return `<section><h2>Students who are not consistent</h2>
-    <p>Real students don’t apply a wrong rule every time. These simulated students use their rule on 90%, 70% or 50% of problems and answer correctly otherwise. The most worrying outcome is a wrong rule named with at least 95% confidence. Most often that wrong rule is “No misconception found”.</p>
-    <p>Bugspotter now waits for at least ${e.minBeforeCorrect} problems before it may say “No misconception found” (it still needs only 3 to name a wrong rule). I chose this to reduce false all-clears, after looking at results from one batch of simulated students (seed 2026). The numbers below come from a fresh batch (seed ${e.seed}), so the choice wasn’t tuned on them. The earlier 3-problem rule is shown alongside. The comparison is paired: each simulated student is diagnosed once, and both rules are scored on the same answers.</p>
-    <div class="table-wrap"><table><thead><tr><th scope="col">Topic</th><th scope="col">Uses the rule</th><th scope="col">Right rule (3 before “none”)</th><th scope="col">“Unknown pattern”</th><th scope="col">Wrong at ≥95% (3 before “none”)</th><th scope="col">Right rule (5 before “none”, the app)</th><th scope="col">Wrong at ≥95% (5 before “none”, the app)</th></tr></thead><tbody>${rows}</tbody></table></div>
+  const pc = (id, bug) => { const b = e.domains[id].perBug[bug]; return Math.round(b.problems / b.total); };
+  const half = id => e.domains[id].inconsistent.now['0.5'];
+  return `<section><h2>Students who use their rule only sometimes</h2>
+    <p>Real students don’t apply a wrong rule every time. These simulated students use theirs on 90%, 70% or 50% of problems and answer correctly otherwise. My first engine failed here: it often said “No misconception found”, and said it with confidence.</p>
+    <p>So I changed the engine. For each single rule it now also considers a student who uses it only some of the time. The table compares both engines on the same simulated students. I chose the settings on an earlier batch (seed 2027), and these numbers come from a fresh one (seed ${e.seed}).</p>
+    <div class="table-wrap"><table><thead><tr><th scope="col">Topic</th><th scope="col">Uses the rule</th><th scope="col">Right rule, before</th><th scope="col">Right rule, now</th><th scope="col">Confidently wrong, before</th><th scope="col">Confidently wrong, now</th><th scope="col">Problems, before</th><th scope="col">Problems, now</th></tr></thead><tbody>${rows}</tbody></table></div>
+    <p>The cost falls on students who have no misconception: ruling out a sometimes-used rule takes about ${pc('subtraction', 'correct')} problems in subtraction and ${pc('decimals', 'correct')} in decimals before Bugspotter will say “No misconception found”. Decimals also remain the weak spot: at 50%, the right rule is named ${pct(half('decimals').right / half('decimals').total)} of the time, because with only three possible answers a sometimes-used rule looks a lot like slips.</p>
   </section>`;
 }

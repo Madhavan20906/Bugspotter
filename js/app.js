@@ -1,5 +1,6 @@
 import { diagnose } from './engine/core.js';
 import { domains } from './engine/domains.js';
+import { HOME_SHEET } from './engine/subtraction.js';
 import { esc, pctOf, problemHTML, workHTML } from './ui/render.js';
 import { animateBars } from './ui/shared.js';
 import { diagnosePage } from './ui/diagnose.js';
@@ -8,7 +9,7 @@ import { libraryPage } from './ui/library.js';
 import { evidencePage } from './ui/evidence.js';
 
 const S = domains.subtraction;
-const SHEET = ['96-53', '83-44', '647-45', '742-136', '768-325', '50-23'].map(S.parse);
+const SHEET = HOME_SHEET;
 const STUDENTS = [
   { name: 'Meera', bug: 'smaller-from-larger' },
   { name: 'Tom', bug: 'borrow-no-decrement' },
@@ -44,7 +45,7 @@ function home(main) {
     <section>
       <h2>How it works</h2>
       <ol class="how" style="margin-top:20px">
-        <li><h3>The student answers a few problems</h3><p class="muted">Usually three to five. Each next problem is the one most likely to tell the remaining rules apart.</p></li>
+        <li><h3>The student answers a few problems</h3><p class="muted">Usually three to five if they follow a wrong rule, and up to about ten to be sure they don’t. Each next problem is the one most likely to tell the remaining rules apart.</p></li>
         <li><h3>Every known wrong rule answers them too</h3><p class="muted">${Object.values(domains).reduce((n, d) => n + d.hypotheses.length - 1, 0)} executable wrong rules across subtraction, fractions and decimals, plus the correct procedure for each, drawn from research and real student work. Slips are allowed for, and so is “a rule I don’t know”.</p></li>
         <li><h3>The rule that matches is named</h3><p class="muted">With the evidence, the working it produces, why it makes sense to the student, and the problem that would confirm it.</p></li>
       </ol>

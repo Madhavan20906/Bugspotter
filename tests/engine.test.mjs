@@ -2,7 +2,8 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { diagnose, nextProblem, exposers, UNKNOWN, rng } from '../js/engine/core.js';
 import { domains } from '../js/engine/domains.js';
-import { run, REAL_ERRORS, ADDED_AFTER_CHECK } from '../js/engine/subtraction.js';
+import { run, HOME_SHEET, REAL_ERRORS, ADDED_AFTER_CHECK } from '../js/engine/subtraction.js';
+import { reportHTML } from '../js/ui/report.js';
 
 const S = domains.subtraction, Fr = domains.fractions, D = domains.decimals;
 const solve = (dom, id, p) => dom.hypotheses.find(h => h.id === id).solve(p);
@@ -129,5 +130,38 @@ test('reordered problems count as the same problem', () => {
       const next = nextProblem(dom, [{ problem: first, answer: h.solve(first) }], [swapped, ...pool]);
       assert.notEqual(next, swapped, `${dom.id} ${h.id} asked the same problem reordered`);
     }
+  }
+});
+
+const sheetWith = (id, k) => { // the fixed worksheet with the rule used on the first k problems that expose it, correct after that
+  let n = 0;
+  return S.fixedTest.map(p => { const w = solve(S, id, p), c = solve(S, 'correct', p); return { problem: p, answer: w !== c && n++ < k ? w : c }; });
+};
+
+test('a rule used only some of the time is found, not dismissed as slips', () => {
+  for (const k of [3, 4, 6]) {
+    const top = diagnose(S, sheetWith('smaller-from-larger', k))[0];
+    assert.equal(top.id, 'smaller-from-larger', `used ${k} times`);
+    assert.ok(top.sometimes > 0.5, 'and is marked as sometimes used');
+  }
+  assert.ok(diagnose(S, sheetWith('smaller-from-larger', 99))[0].sometimes < 0.5, 'a consistent student is not');
+});
+
+test('the report never gives an all-clear without the evidence for it', () => {
+  const report = obs => reportHTML(S, obs, diagnose(S, obs));
+  const easy = ['647-45', '885-205', '8305-3'].map(S.parse).map(p => ({ problem: p, answer: p.top - p.bottom }));
+  assert.match(report(easy), /Not enough evidence yet/);
+  assert.doesNotMatch(report(easy), /No misconception found/);
+  assert.match(report(sheetWith('smaller-from-larger', 0)), /No misconception found/);
+  assert.match(report(sheetWith('smaller-from-larger', 3)), /Used only some of the time/);
+});
+
+test('both students on the home page get a confident, correct diagnosis', () => {
+  for (const id of ['smaller-from-larger', 'borrow-no-decrement']) {
+    const obs = HOME_SHEET.map(p => ({ problem: p, answer: solve(S, id, p) }));
+    const top = diagnose(S, obs)[0];
+    assert.equal(top.id, id);
+    assert.ok(top.p > 0.9, `${id} ${top.p}`);
+    assert.equal(obs.filter(o => o.answer === solve(S, 'correct', o.problem)).length, 3);
   }
 });

@@ -16,7 +16,10 @@ export function rng(seed = 1) {
 export const pick = (r, arr) => arr[Math.floor(r() * arr.length)];
 export const int = (r, lo, hi) => lo + Math.floor(r() * (hi - lo + 1));
 
-const DEFAULTS = { slip: 0.08, unknownPrior: 0.04 };
+// Students don't always follow their rule. Each single rule also has a "sometimes" version: on problems
+// where the rule and the correct method disagree, the student uses the rule with probability c (one of
+// `rates`) and is right otherwise. `sometimes` is the prior share of a rule's holders who are like this.
+const DEFAULTS = { slip: 0.08, unknownPrior: 0.04, sometimes: 0.1, rates: [0.35, 0.65] };
 
 // One stopping rule, shared by the app and the evaluation. Naming a wrong rule needs 3 problems;
 // "No misconception found" needs 5, to cut false all-clears for inconsistent students (chosen on eval seed 2026).
@@ -37,30 +40,45 @@ export function predict(h, problem) {
 /**
  * Posterior over hypotheses (plus an "unknown pattern" hypothesis) given observations.
  * observations: [{ problem, answer }]
- * returns [{ id, p, matches: boolean[] }] sorted by p desc
+ * returns [{ id, p, matches: boolean[], sometimes }] sorted by p desc.
+ * p covers the rule however often it is used; `sometimes` is the chance, given the rule, that it is used only some of the time.
  */
 export function diagnose(domain, observations, opts = {}) {
-  const { slip, unknownPrior } = { ...DEFAULTS, ...opts };
+  const { slip, unknownPrior, sometimes, rates } = { ...DEFAULTS, ...opts };
   const hyps = domain.hypotheses;
   const wd = domain.wrongDensity;
   const totalPrior = hyps.reduce((s, h) => s + (h.prior ?? 1), 0);
+  const right = observations.map(o => domain.equal(predict(hyps[0], o.problem), o.answer));
   const rows = hyps.map(h => {
-    let ll = Math.log((1 - unknownPrior) * (h.prior ?? 1) / totalPrior);
+    const prior = Math.log((1 - unknownPrior) * (h.prior ?? 1) / totalPrior);
     const matches = observations.map(o => domain.equal(predict(h, o.problem), o.answer));
+    let ll = prior;
     for (const m of matches) ll += m ? Math.log(1 - slip) : Math.log(slip * wd);
-    return { id: h.id, ll, matches };
+    if (h.id === 'correct' || h.parts || !sometimes) return { id: h.id, ll, matches, sometimes: 0 };
+    const always = ll + Math.log(1 - sometimes);
+    const lls = rates.map(c => {
+      let l = prior + Math.log(sometimes / rates.length);
+      matches.forEach((m, i) => {
+        if (m && right[i]) l += Math.log(1 - slip);         // both methods give this answer
+        else if (m) l += Math.log((1 - slip) * c);          // used the rule
+        else if (right[i]) l += Math.log((1 - slip) * (1 - c)); // used the correct method
+        else l += Math.log(slip * wd);
+      });
+      return l;
+    });
+    const top = Math.max(always, ...lls);
+    const mixed = lls.reduce((t, l) => t + Math.exp(l - top), 0), all = mixed + Math.exp(always - top);
+    return { id: h.id, ll: top + Math.log(all), matches, sometimes: mixed / all };
   });
   // Unknown pattern: right half the time, otherwise an answer no modelled rule predicts.
-  const correct = hyps[0];
   let ull = Math.log(unknownPrior);
-  const umatches = observations.map(o => domain.equal(predict(correct, o.problem), o.answer));
-  for (const m of umatches) ull += m ? Math.log(0.5) : Math.log(0.5 * wd);
-  rows.push({ id: UNKNOWN, ll: ull, matches: umatches });
+  for (const m of right) ull += m ? Math.log(0.5) : Math.log(0.5 * wd);
+  rows.push({ id: UNKNOWN, ll: ull, matches: right, sometimes: 0 });
 
   const max = Math.max(...rows.map(r => r.ll));
   const z = rows.reduce((s, r) => s + Math.exp(r.ll - max), 0);
   return rows
-    .map(r => ({ id: r.id, p: Math.exp(r.ll - max) / z, matches: r.matches }))
+    .map(r => ({ id: r.id, p: Math.exp(r.ll - max) / z, matches: r.matches, sometimes: r.sometimes }))
     .sort((a, b) => b.p - a.p);
 }
 
