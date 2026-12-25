@@ -200,7 +200,7 @@ My first engine assumed students always follow their rule. When simulated studen
 
 ### Checked against real mistakes
 
-Magma Math published the most common wrong answers to 431 − 163, from 2,457 student solutions. My library explained one of the top four. I added two rules, and it now explains three. I added them *after* seeing the data, so this shows coverage, not accuracy.
+Magma Math published the most common wrong answers to 431 − 163, from 2,457 student solutions. My library explained one of the top four. I added two rules, and it now explains three. I added them *after* seeing the data, so this shows coverage, not accuracy. The limits: one problem, one source, and no grade level given.
 
 ### Where it falls short
 
