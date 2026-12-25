@@ -5,6 +5,7 @@ import { domains } from '../js/engine/domains.js';
 import { readWorksheet } from '../js/engine/worksheet.js';
 import { run, HOME_SHEET, REAL_ERRORS, ADDED_AFTER_CHECK } from '../js/engine/subtraction.js';
 import { reportHTML } from '../js/ui/report.js';
+import { workHTML } from '../js/ui/render.js';
 
 const S = domains.subtraction, Fr = domains.fractions, D = domains.decimals;
 const solve = (dom, id, p) => dom.hypotheses.find(h => h.id === id).solve(p);
@@ -202,4 +203,19 @@ test('a teacher can type their own worksheet', () => {
   assert.deepEqual(dec.obs.map(o => o.answer), ['A', 'B', '=', 'B']);
   assert.deepEqual(readWorksheet(D, rows(['0.45 vs 0.6', '0.5'])).errors, [{ row: 1, part: 'answer' }]);
   assert.equal(readWorksheet(Fr, rows(['3/4 + 3/4', '1 1/2'])).obs[0].answer.n, 6 / 4 * 2);
+});
+
+test('correct fraction working adds over the smallest common bottom', () => {
+  const text = t => workHTML(Fr, Fr.parse(t), Fr.hypotheses[0]).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+  assert.ok(!text('1/5 + 2/5').includes('25'), 'matching bottoms are kept, not multiplied');
+  assert.ok(text('1/5 + 2/5').endsWith('3 5'));
+  assert.ok(text('1/2 + 1/3').includes('3 + 2 6'));
+});
+
+test('decimal reports warn that guessing can look like a rule', () => {
+  const h = D.hypotheses.find(x => x.id === 'longer-is-larger');
+  const obs = D.pool().slice(0, 8).map(p => ({ problem: p, answer: h.solve(p) }));
+  assert.match(reportHTML(D, obs, diagnose(D, obs)), /guessing can look like a rule/);
+  const sObs = HOME_SHEET.map(p => ({ problem: p, answer: solve(S, 'smaller-from-larger', p) }));
+  assert.doesNotMatch(reportHTML(S, sObs, diagnose(S, sObs)), /guessing can look like a rule/);
 });

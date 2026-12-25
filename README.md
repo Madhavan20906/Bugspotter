@@ -46,7 +46,7 @@ The simulated student below borrows past zeros. Bugspotter doesn't know that. It
 |---|---|
 | **Problem clarity** | [The problem](#the-problem): two students, same mark, different wrong rules |
 | **Creativity** | [How it works](#how-it-works): every misconception is a program that runs, and the next problem is chosen to split the rules still in play. See also [what's new here, and what isn't](#whats-new-here-and-what-isnt) |
-| **Prototype quality** | The [live site](https://madhavan20906.github.io/Bugspotter/) with three topics and two modes, 20 passing tests, no build step, and a layout that works on phones |
+| **Prototype quality** | The [live site](https://madhavan20906.github.io/Bugspotter/) with three topics and two modes, 22 passing tests, no build step, and a layout that works on phones |
 | **Evaluation and planning** | [Does it work?](#does-it-work): simulated students, a flaw found and fixed on fresh data, a check against real student errors, and the limits. The [study plan](WRITEUP.md#plan-for-a-real-study) is in the write-up |
 
 ## What you get
@@ -241,7 +241,7 @@ python3 -m http.server 8000    # open http://localhost:8000
 With Node 20 or newer:
 
 ```sh
-npm test        # 20 tests, about a second
+npm test        # 22 tests, about a second
 npm run eval    # rebuilds docs/eval.json and docs/EVAL.md, about 15 minutes
 ```
 
@@ -261,7 +261,7 @@ js/engine/domains.js       puts the three topics together
 js/engine/worksheet.js     reads a teacher's own worksheet
 js/ui/                     diagnose, report, detective, library, evidence
 scripts/eval.mjs           the simulated-student evaluation
-tests/engine.test.mjs      20 tests
+tests/engine.test.mjs      22 tests
 docs/EVAL.md, eval.json    evaluation results
 docs/VIDEO_SCRIPT.md       demo video script
 WRITEUP.md                 the hackathon write-up

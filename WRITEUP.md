@@ -45,7 +45,7 @@ What Bugspotter adds is the combination, free and in a browser:
 
 ## How I built it
 
-The engine is plain JavaScript with no dependencies. Subtraction is simulated column by column, so each bug produces its own pencil marks as well as its answer. Bayesian inference scores every rule, and the next problem is the one expected to remove the most uncertainty. 20 automated tests cover the engine and the report.
+The engine is plain JavaScript with no dependencies. Subtraction is simulated column by column, so each bug produces its own pencil marks as well as its answer. Bayesian inference scores every rule, and the next problem is the one expected to remove the most uncertainty. 22 automated tests cover the engine and the report.
 
 **AI disclosure:** I built this with Claude Code as a coding assistant for the engine, interface, tests, evaluation and drafting. The product itself uses no language model. Its reasoning is open to inspection.
 

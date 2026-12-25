@@ -66,6 +66,7 @@ export function reportHTML(dom, obs, post) {
       <p class="muted">${unsure ? 'Leaning towards' : 'Most likely rule'} (${pctOf(top.p)} confident after ${obs.length} problems)</p>
       <h2 class="name">${esc(h.name)}</h2>
       ${parts.map(x => `<p>${esc(x.rule)}</p>`).join('')}
+      ${dom.id === 'decimals' ? '<p class="small"><strong>Check before acting.</strong> With only three possible answers, guessing can look like a rule. Ask the student to explain one answer before acting on this.</p>' : ''}
       ${sometimes ? `<p><strong>Used only some of the time.</strong> ${exposing.length} of these problems can reveal the rule, and the student used it on ${used}. They may already half-know the correct method, so ask what made them choose differently each time.</p>` : ''}
     </div>
     ${unsure && sep ? `<div class="callout"><p><strong>Not certain yet.</strong> To tell “${esc(h.name)}” from “${esc(byId(dom, runnerUp.id).name)}”, ask ${problemHTML(dom, sep)}. The first rule gives <span class="hand">${answerHTML(dom, predict(h, sep), sep)}</span>, the second gives <span class="hand">${answerHTML(dom, predict(byId(dom, runnerUp.id), sep), sep)}</span>.</p></div>` : ''}

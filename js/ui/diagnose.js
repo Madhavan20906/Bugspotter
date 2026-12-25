@@ -19,6 +19,13 @@ export function diagnosePage(main, params) {
   const s = { dom: domains[params.get('topic')] || domains.subtraction, mode: params.get('mode') === 'sheet' ? 'sheet' : 'live', who: params.get('as') || 'me', obs: [], current: null, done: false, own: params.get('sheet') !== 'ready', rows: [] };
   const blank = () => Array.from({ length: START_ROWS }, () => ({ problem: '', answer: '' }));
   s.rows = blank();
+  // A finished worksheet passed in the link (problem=answer;...), as the home page does: fill it in and diagnose it.
+  const given = params.get('rows');
+  let autorun = false;
+  if (given) {
+    s.mode = 'sheet'; s.own = true; autorun = true;
+    s.rows = given.split(';').map(r => { const [problem = '', answer = ''] = r.split('='); return { problem, answer }; });
+  }
 
   const whoOptions = () => `<option value="me">A real student (type their answers)</option>${s.dom.hypotheses.filter(h => !h.parts).map(h => `<option value="${h.id}"${s.who === h.id ? ' selected' : ''}>Simulated: ${esc(h.name)}</option>`).join('')}`;
   const sim = () => s.dom.hypotheses.find(h => h.id === s.who);
@@ -164,6 +171,8 @@ export function diagnosePage(main, params) {
       err.textContent = '';
       showReport(pane, obs);
     };
+    // After the router's scroll-to-top, so focusing the report brings it into view.
+    if (autorun) { autorun = false; setTimeout(() => pane.querySelector('#ws').requestSubmit()); }
   }
 
   function readySheet(pane) {

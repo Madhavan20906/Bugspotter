@@ -67,7 +67,7 @@ function home(main) {
       art.querySelector('.verdict').innerHTML = `<p class="small muted">Bugspotter’s diagnosis, ${pctOf(post[0].p)} confident</p>
         <p class="name">${esc(h.name)}</p><p class="small">${esc(h.rule)}</p>
         <p class="small muted">${problemHTML(S, showcase)} the way ${st.name} does it:</p>${workHTML(S, showcase, h)}
-        <p class="small"><a href="#/diagnose?as=${h.id}">See the full report</a></p>`;
+        <p class="small"><a href="#/diagnose?rows=${encodeURIComponent(st.obs.map(o => `${o.problem.top}-${o.problem.bottom}=${o.answer}`).join(';'))}">See ${st.name}’s full report</a></p>`;
       art.classList.add('revealed');
     });
     animateBars(main);

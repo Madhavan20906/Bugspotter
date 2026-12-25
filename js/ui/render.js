@@ -46,7 +46,8 @@ function subtractionWork(dom, p, h) {
 }
 
 const fracSteps = {
-  correct: ({ a, b, c, d, op }) => (op === '+' ? `${frac(`${a}×${d} + ${c}×${b}`, `${b}×${d}`)}` : frac(`${a}×${c}`, `${b}×${d}`)),
+  // Adds over the smallest common bottom, as taught: 1/5 + 2/5 keeps the 5, 1/2 + 1/3 becomes 3/6 + 2/6.
+  correct: ({ a, b, c, d, op }, L) => (op === '+' ? (b === d ? frac(`${a} + ${c}`, b) : frac(`${a * L / b} + ${c * L / d}`, L)) : frac(`${a}×${c}`, `${b}×${d}`)),
   'add-across': ({ a, b, c, d }) => frac(`${a} + ${c}`, `${b} + ${d}`),
   'keep-larger-denominator': ({ a, b, c, d }) => frac(`${a} + ${c}`, Math.max(b, d)),
   'add-tops-multiply-bottoms': ({ a, b, c, d }) => frac(`${a} + ${c}`, `${b}×${d}`),
@@ -58,8 +59,11 @@ const gcd = (x, y) => (y ? gcd(y, x % y) : x);
 
 function fractionWork(dom, p, h) {
   const touches = h.id === 'correct' || (p.op === '+' ? !['multiply-common-denominator', 'multiply-cross'].includes(h.id) : ['multiply-common-denominator', 'multiply-cross'].includes(h.id));
-  const step = (touches ? fracSteps[h.id] : fracSteps.correct)(p, p.b * p.d / gcd(p.b, p.d));
-  const ans = predict(h, p);
+  const L = p.b * p.d / gcd(p.b, p.d);
+  const stepFn = touches ? fracSteps[h.id] : fracSteps.correct;
+  const step = stepFn(p, L);
+  // Show the answer over the same bottom the working used (3/5, not the engine's equal 15/25).
+  const ans = stepFn === fracSteps.correct && p.op === '+' ? { n: p.a * L / p.b + p.c * L / p.d, d: L } : predict(h, p);
   return `<div class="problem-inline" role="img" aria-label="${esc(`${dom.format(p)} worked with “${h.name}” gives ${dom.formatAnswer(ans)}`)}">${frac(p.a, p.b)} ${p.op} ${frac(p.c, p.d)} = ${step} = <span class="hand">${fracOf(ans)}</span></div>`;
 }
 
