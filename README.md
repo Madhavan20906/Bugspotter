@@ -6,7 +6,7 @@
 
 **Bugspotter finds the consistent wrong rule behind a student's maths mistakes.**
 
-[**▶ Try it live**](https://madhavan20906.github.io/Bugspotter/) · [Write-up](WRITEUP.md) · [Full evaluation](docs/EVAL.md)
+[**▶ Try it live**](https://madhavan20906.github.io/Bugspotter/) · [Demo video (3:37)](https://youtu.be/nWYb2MHe0IY) · [Write-up](WRITEUP.md) · [Full evaluation](docs/EVAL.md)
 
 *No sign-up, no install. Student answers never leave the browser.*
 <br>Built for ConstructEd 2026 · Understand and Diagnose
@@ -44,6 +44,7 @@ The simulated student below borrows past zeros. Bugspotter doesn't know that. It
 
 | Criterion | Where to look |
 |---|---|
+| **Short on time?** | The [3-minute demo video](https://youtu.be/nWYb2MHe0IY) shows every part of the app |
 | **Problem clarity** | [The problem](#the-problem): two students, same mark, different wrong rules |
 | **Creativity** | [How it works](#how-it-works): every misconception is a program that runs, and the next problem is chosen to split the rules still in play. See also [what's new here, and what isn't](#whats-new-here-and-what-isnt) |
 | **Prototype quality** | The [live site](https://madhavan20906.github.io/Bugspotter/) with three topics and two modes, 22 passing tests, no build step, and a layout that works on phones |
@@ -299,7 +300,7 @@ The decimal, fraction and real-student sources are in the [write-up](WRITEUP.md#
 
 ## AI use
 
-I built Bugspotter with Claude Code as a coding assistant for the engine, interface, tests, evaluation and drafting. The product itself uses no language model.
+I built Bugspotter with Claude Code as a coding assistant for the engine, interface, tests, evaluation and drafting. The demo video's narration uses a text-to-speech voice. The product itself uses no language model.
 
 ## Licence
 

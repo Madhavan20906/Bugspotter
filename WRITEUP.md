@@ -1,6 +1,6 @@
 # Bugspotter: find the rule behind the wrong answers
 
-**Try it:** https://madhavan20906.github.io/Bugspotter/ · **Code:** https://github.com/Madhavan20906/Bugspotter (MIT)
+**Try it:** https://madhavan20906.github.io/Bugspotter/ · **Code:** https://github.com/Madhavan20906/Bugspotter (MIT) · **Demo video:** https://youtu.be/nWYb2MHe0IY
 **Track:** App/Software Development · **Theme:** Understand and Diagnose
 
 ## The problem: a mark tells you how many, not why
@@ -47,7 +47,7 @@ What Bugspotter adds is the combination, free and in a browser:
 
 The engine is plain JavaScript with no dependencies. Subtraction is simulated column by column, so each bug produces its own pencil marks as well as its answer. Bayesian inference scores every rule, and the next problem is the one expected to remove the most uncertainty. 22 automated tests cover the engine and the report.
 
-**AI disclosure:** I built this with Claude Code as a coding assistant for the engine, interface, tests, evaluation and drafting. The product itself uses no language model. Its reasoning is open to inspection.
+**AI disclosure:** I built this with Claude Code as a coding assistant for the engine, interface, tests, evaluation and drafting. The demo video's narration uses a text-to-speech voice. The product itself uses no language model. Its reasoning is open to inspection.
 
 ## Evaluation
 
