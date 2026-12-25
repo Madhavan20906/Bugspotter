@@ -1,0 +1,46 @@
+{
+  "seed": 3001,
+  "classes": 100,
+  "size": 30,
+  "slip": 0.05,
+  "sure": 0.8,
+  "problems": 10,
+  "topics": {
+    "subtraction": {
+      "holders": 1199,
+      "right": 1199,
+      "wrongRule": 0,
+      "missed": 0,
+      "unsure": 0,
+      "unknown": 0,
+      "clean": 1801,
+      "cleared": 1646,
+      "falseRule": 1,
+      "cleanOther": 154
+    },
+    "fractions": {
+      "holders": 1209,
+      "right": 1209,
+      "wrongRule": 0,
+      "missed": 0,
+      "unsure": 0,
+      "unknown": 0,
+      "clean": 1791,
+      "cleared": 1721,
+      "falseRule": 0,
+      "cleanOther": 70
+    },
+    "decimals": {
+      "holders": 1209,
+      "right": 1151,
+      "wrongRule": 3,
+      "missed": 0,
+      "unsure": 54,
+      "unknown": 1,
+      "clean": 1791,
+      "cleared": 1432,
+      "falseRule": 17,
+      "cleanOther": 342
+    }
+  }
+}

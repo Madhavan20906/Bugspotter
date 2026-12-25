@@ -1,4 +1,4 @@
-// Evidence: results of scripts/eval.mjs on simulated students, read from docs/eval.json.
+// Evidence: results of scripts/eval.mjs on simulated students, read from docs/eval.json and docs/eval_class.json.
 import { domains } from '../engine/domains.js';
 import { esc } from './render.js';
 import { ADDED_AFTER_CHECK, REAL_ERRORS } from '../engine/subtraction.js';
@@ -32,6 +32,9 @@ export async function evidencePage(main) {
   try { e = await (await fetch('docs/eval.json', { cache: 'no-cache' })).json(); }
   catch { main.innerHTML = '<div class="page-head"><h1>Does it work?</h1><p class="err">The evaluation results didn’t load. Run <code>npm run eval</code> to create docs/eval.json, then reload.</p></div>'; return; }
 
+  let cls = null;
+  try { cls = await (await fetch('docs/eval_class.json', { cache: 'no-cache' })).json(); } catch { /* the rest of the page stands without it */ }
+
   const all = Object.values(e.domains);
   const avg = key => all.reduce((s, d) => s + d.strategies[key].meanProblems, 0) / all.length;
   const acc = key => all.reduce((s, d) => s + d.strategies[key].accuracyAtStop, 0) / all.length;
@@ -61,6 +64,7 @@ export async function evidencePage(main) {
       <p>Across all three topics, ${all.reduce((n, d) => n + d.sameScore.reduce((m, x) => m + x.ids.length, 0), 0)} of the single rules share their mark with at least one other rule.</p>
     </section>
     ${inconsistent(e)}
+    ${cls ? wholeClass(cls) : ''}
     ${realErrors()}
     <section><h2>Where it falls short</h2>
       <ul>
@@ -95,6 +99,16 @@ function realErrors() {
     <p><strong>This shows coverage, not accuracy.</strong> I added the two rules after seeing these answers, so of course they fit them. Whether the rules help diagnose other students has to be tested on new data. I didn’t invent a rule for ${correct + 1}: it is one more than the correct answer, so it could be a slip. “Forgets to pay back once” produces 278 exactly, but Magma Math explains 278 differently, so the rule reproduces the answer without claiming to match their account of it.</p>
     <p>The limits: one problem, one source, and the source doesn’t give the students’ grade level.</p>
     <p class="small muted">Source: <a href="${url}">${esc(source)}</a>.</p>
+  </section>`;
+}
+
+// Whole classes on one shared worksheet, from scripts/eval-class.mjs.
+function wholeClass(c) {
+  const rows = Object.entries(c.topics).map(([id, t]) => `<tr><td>${esc(domains[id].short)}</td><td><strong>${pct1(t.right / t.holders)}</strong></td><td>${pct1(t.cleared / t.clean)}</td><td>${pct1(t.falseRule / t.clean)}</td></tr>`).join('');
+  return `<section><h2>A whole class on one worksheet</h2>
+    <p>The <a href="#/class?sample">Class page</a> can’t choose problems for each student, because everyone answers the same ones. I simulated ${c.classes} classes of ${c.size} for each topic, all on the ${c.problems}-problem class worksheet, with slips on ${pct(c.slip)} of answers.</p>
+    <div class="table-wrap"><table><thead><tr><th scope="col">Topic</th><th scope="col">Students with a wrong rule, put in the right group</th><th scope="col">Students with no wrong rule, cleared</th><th scope="col">Students with no wrong rule, put in a rule’s group</th></tr></thead><tbody>${rows}</tbody></table></div>
+    <p>A student joins a rule’s group only at ${pct(c.sure)} confidence or more. The rest are asked for one more problem, or reported as not recognised. These students follow single rules the library knows, so real classes will be harder. Full numbers are in <a href="docs/EVAL_CLASS.md">EVAL_CLASS.md</a>.</p>
   </section>`;
 }
 

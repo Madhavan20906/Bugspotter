@@ -1,4 +1,4 @@
-// Evaluates the Class page on simulated classes that all take the ten-problem class worksheet. Writes docs/EVAL_CLASS.md.
+// Evaluates the Class page on simulated classes that all take the ten-problem class worksheet. Writes docs/eval_class.json (read by the site) and docs/EVAL_CLASS.md.
 import { writeFileSync } from 'node:fs';
 import { rng } from '../js/engine/core.js';
 import { domains } from '../js/engine/domains.js';
@@ -50,4 +50,5 @@ ${lines.map(({ dom, t }) => `| ${dom.short} | ${t.holders} | ${pct(t.right, t.ho
 ${lines.map(({ dom, t }) => `| ${dom.short} | ${t.clean} | ${pct(t.cleared, t.clean)} | ${pct(t.falseRule, t.clean)} | ${pct(t.cleanOther, t.clean)} |`).join('\n')}
 `;
 writeFileSync(new URL('../docs/EVAL_CLASS.md', import.meta.url), md);
+writeFileSync(new URL('../docs/eval_class.json', import.meta.url), `${JSON.stringify({ seed: SEED, classes: CLASSES, size: SIZE, slip: SLIP, sure: SURE, problems: 10, topics: Object.fromEntries(lines.map(({ dom, t }) => [dom.id, t])) }, null, 2)}\n`);
 console.log(md);

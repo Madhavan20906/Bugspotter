@@ -274,7 +274,7 @@ With Node 20 or newer:
 ```sh
 npm test        # 28 tests, about a second
 npm run eval    # rebuilds docs/eval.json and docs/EVAL.md, about 15 minutes
-npm run eval:class   # rebuilds docs/EVAL_CLASS.md, a few seconds
+npm run eval:class   # rebuilds docs/eval_class.json and docs/EVAL_CLASS.md, a few seconds
 ```
 
 The tests check that every rule reproduces its known answers, that all 64 wrong rules can be recovered, that one slip doesn't turn a correct student into a "buggy" one, and that the report never gives an all-clear without evidence.
@@ -297,7 +297,7 @@ scripts/eval.mjs           the simulated-student evaluation
 scripts/eval-class.mjs     the simulated-class evaluation
 tests/                     28 tests
 docs/EVAL.md, eval.json    evaluation results
-docs/EVAL_CLASS.md         class evaluation results
+docs/EVAL_CLASS.md, eval_class.json   class evaluation results
 docs/VIDEO_SCRIPT.md       demo video script
 WRITEUP.md                 the hackathon write-up
 ```

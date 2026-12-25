@@ -4,6 +4,8 @@
 
 The video is a screen recording of the live site, with on-screen captions, so it also works with the sound off. The narration uses a text-to-speech voice. Below is the full narration, in order.
 
+Two things were added after the recording: the [Class page](https://madhavan20906.github.io/Bugspotter/#/class?sample), which groups a whole class by rule, and a live session that hides the engine's guesses from real students. The video uses simulated students, so what it shows still matches the site.
+
 ---
 
 This is Bugspotter. It finds the wrong rule behind a student's maths mistakes.
