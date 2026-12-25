@@ -61,7 +61,7 @@ I have not tested this with real students. These results come from simulated stu
 
 Adapting to the student saves problems in subtraction and decimals. In fractions it makes no real difference.
 
-**The evaluation found a serious flaw, and I fixed it.** My first engine assumed a student always follows their rule. When simulated students used it only half the time, the engine often declared "No misconception found", with confidence. I added a model of sometimes-used rules, chose its settings on one batch of students, and tested on a fresh batch:
+**The evaluation found a serious flaw, and I improved the engine.** My first engine assumed a student always follows their rule. When simulated students used it only half the time, the engine often declared "No misconception found", with confidence. I added a model of sometimes-used rules, chose its settings on one batch of students, and tested on a fresh batch:
 
 | Rule used half the time | Right, before | **Right, now** | Confidently wrong, before | **Confidently wrong, now** |
 |---|---|---|---|---|

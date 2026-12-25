@@ -48,7 +48,7 @@ The simulated student below borrows past zeros. Bugspotter doesn't know that. It
 | **Problem clarity** | [The problem](#the-problem): two students, same mark, different wrong rules |
 | **Creativity** | [How it works](#how-it-works): every misconception is a program that runs, and the next problem is chosen to split the rules still in play. See also [what's new here, and what isn't](#whats-new-here-and-what-isnt) |
 | **Prototype quality** | The [live site](https://madhavan20906.github.io/Bugspotter/) with three topics and two modes, 22 passing tests, no build step, and a layout that works on phones |
-| **Evaluation and planning** | [Does it work?](#does-it-work): simulated students, a flaw found and fixed on fresh data, a check against real student errors, and the limits. The [study plan](WRITEUP.md#plan-for-a-real-study) is in the write-up |
+| **Evaluation and planning** | [Does it work?](#does-it-work): simulated students, a flaw found, improved and retested on fresh data, a check against real student errors, and the limits. The [study plan](WRITEUP.md#plan-for-a-real-study) is in the write-up |
 
 ## What you get
 
@@ -189,7 +189,7 @@ Each rule was given to 20 simulated students at each of three slip rates (0%, 5%
 
 Choosing problems for each student helps in subtraction and decimals. In fractions it makes no real difference.
 
-### The flaw I found, and fixed
+### The flaw I found, and how I improved it
 
 My first engine assumed students always follow their rule. When simulated students used theirs only **half the time**, it often announced "No misconception found", with confidence. So I taught it about rules used only sometimes, tuned that on one batch of students, and tested on a fresh one:
 
