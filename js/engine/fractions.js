@@ -42,7 +42,8 @@ export const hypotheses = [
 // a + b and b + a are the same problem (likewise ×), so asking one counts as asking both.
 export const problemKey = p => `${p.op}:${[`${p.a}/${p.b}`, `${p.c}/${p.d}`].sort().join(',')}`;
 const parse = s => {
-  const m = String(s).replace(/\s/g, '').replace('*', '×').replace('x', '×').match(/^(\d+)\/(\d+)([+×])(\d+)\/(\d+)$/);
+  if (/\d\s+\d/.test(s)) return null; // “1 1/2 + 1/3”: closing the gap would turn it into 11/2
+  const m = String(s).replace(/\s/g, '').replace(/[*xX]/, '×').match(/^(\d+)\/(\d+)([+×])(\d+)\/(\d+)$/);
   if (!m) return null;
   const [a, b, op, c, d] = [Number(m[1]), Number(m[2]), m[3], Number(m[4]), Number(m[5])];
   return b && d ? { a, b, op, c, d } : null;
@@ -93,7 +94,13 @@ export const domain = {
   problemKey,
   parse,
   parseAnswer: s => {
-    const m = String(s).replace(/\s/g, '').match(/^(\d+)(?:\/(\d+))?$/);
+    // “1 1/2” is one and a half, so read mixed numbers before anything drops the space.
+    const mixed = String(s).trim().match(/^(\d+)\s+(\d+)\s*\/\s*(\d+)$/);
+    if (mixed) {
+      const [w, n, d] = mixed.slice(1).map(Number);
+      return d ? { ...F(w * d + n, d), whole: w } : null; // keep the whole part, to show the answer as written
+    }
+    const m = String(s).trim().match(/^(\d+)(?:\s*\/\s*(\d+))?$/);
     if (!m) return null;
     const d = m[2] === undefined ? 1 : Number(m[2]);
     return d ? F(Number(m[1]), d) : null;

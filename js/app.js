@@ -51,7 +51,7 @@ function home(main) {
       </ol>
     </section>
     <section class="cards">
-      <a class="sheet" href="#/diagnose" style="text-decoration:none;color:inherit"><h3>Diagnose</h3><p class="muted small">Run a live session with a student, or enter a finished worksheet.</p></a>
+      <a class="sheet" href="#/diagnose" style="text-decoration:none;color:inherit"><h3>Diagnose</h3><p class="muted small">Run a live session with a student, or type in a worksheet they have already done.</p></a>
       <a class="sheet" href="#/detective" style="text-decoration:none;color:inherit"><h3>Detective</h3><p class="muted small">For students: find a pretend student’s hidden rule, then prove it by predicting their answers.</p></a>
       <a class="sheet" href="#/evidence" style="text-decoration:none;color:inherit"><h3>Evidence</h3><p class="muted small">How accurate it is on simulated students, and where it falls short.</p></a>
     </section>`;

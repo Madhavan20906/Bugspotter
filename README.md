@@ -44,7 +44,7 @@ The simulated student below borrows past zeros. Bugspotter doesn't know that. It
 
 ### For teachers: a diagnosis with its evidence
 
-Run a live session, or type in a worksheet the student has already finished.
+Run a live session, or type in a worksheet the student has already finished: your own problems with their answers, in any of the three topics. Mixed numbers like `1 1/2` are fine as answers.
 
 <p align="center"><img src="docs/images/report.png" width="760" alt="A diagnosis report with the rule, the student's working beside the correct working, an evidence table and what to do next."></p>
 
@@ -62,6 +62,8 @@ It also knows when not to answer:
 | Nothing in the library fits | "These answers don't match any rule I know" |
 | The student switches between methods | "Used only some of the time", with a count |
 | Two rules are close | "Not certain yet", plus a problem that separates them |
+
+<p align="center"><img src="docs/images/worksheet.png" width="760" alt="A teacher's own worksheet: five typed subtraction problems with the student's answers."></p>
 
 ### For students: Detective
 
@@ -230,7 +232,7 @@ python3 -m http.server 8000    # open http://localhost:8000
 With Node 20 or newer:
 
 ```sh
-npm test        # 17 tests, about a second
+npm test        # 20 tests, about a second
 npm run eval    # rebuilds docs/eval.json and docs/EVAL.md, about 6 minutes
 ```
 
@@ -247,9 +249,10 @@ js/engine/subtraction.js   column subtraction machine, its rules and pencil mark
 js/engine/fractions.js     fraction rules
 js/engine/decimals.js      decimal rules
 js/engine/domains.js       puts the three topics together
+js/engine/worksheet.js     reads a teacher's own worksheet
 js/ui/                     diagnose, report, detective, library, evidence
 scripts/eval.mjs           the simulated-student evaluation
-tests/engine.test.mjs      17 tests
+tests/engine.test.mjs      20 tests
 docs/EVAL.md, eval.json    evaluation results
 docs/VIDEO_SCRIPT.md       demo video script
 WRITEUP.md                 the hackathon write-up

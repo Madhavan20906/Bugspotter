@@ -6,7 +6,7 @@ import { answerHTML, esc, problemHTML, workHTML } from './render.js';
 import { domainSwitch } from './shared.js';
 
 const PLACEHOLDER = { subtraction: 'e.g. 702-48', fractions: 'e.g. 1/2+1/3 or 2/3x3/4', decimals: 'e.g. 0.4 vs 0.35' };
-const FORMAT_HELP = { subtraction: 'Write a subtraction like 702-48, with the bigger number first.', fractions: 'Write two fractions joined by + or x, like 1/2+1/3.', decimals: 'Write two different decimals joined by “vs”, like 0.4 vs 0.35.' };
+const FORMAT_HELP = { subtraction: 'Write a subtraction like 702-48, with the bigger number first.', fractions: 'Write two fractions joined by + or x, like 1/2+1/3. Write a mixed number as one fraction: 3/2, not 1 1/2.', decimals: 'Write two different decimals joined by “vs”, like 0.4 vs 0.35.' };
 
 export function detectivePage(main, params) {
   const s = { dom: domains[params.get('topic')] || domains.subtraction, hidden: null, probes: [], phase: 'probe', tests: [], verdict: null, attempts: 0 };

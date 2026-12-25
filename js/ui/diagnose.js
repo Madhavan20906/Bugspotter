@@ -1,14 +1,24 @@
 // Diagnose: a live adaptive session, or a finished worksheet entered by a teacher.
 import { STOPPING, diagnose, nextProblem, shouldStop } from '../engine/core.js';
 import { domains } from '../engine/domains.js';
+import { readWorksheet } from '../engine/worksheet.js';
 import { answerHTML, beliefsHTML, esc, problemHTML } from './render.js';
 import { reportHTML } from './report.js';
 import { animateBars, domainSwitch } from './shared.js';
 
+const OWN = {
+  subtraction: { problem: '702 - 48', answer: '654', p: 'Write a subtraction like 702 - 48, with the bigger number first.', a: 'Write a whole number.' },
+  fractions: { problem: '1/2 + 1/3', answer: '5/6', p: 'Write two fractions joined by + or x, like 1/2 + 1/3. Write a mixed number as one fraction: 3/2, not 1 1/2.', a: 'Write a fraction like 3/4, a mixed number like 1 1/2, or a whole number.' },
+  decimals: { problem: '0.4 vs 0.35', answer: '0.4 or equal', p: 'Write two different decimals joined by “vs”, like 0.4 vs 0.35.', a: 'Write the number the student said is larger, or “equal”.' },
+};
+const START_ROWS = 6;
+
 const { confidence: STOP, minProblems: MIN } = STOPPING;
 
 export function diagnosePage(main, params) {
-  const s = { dom: domains[params.get('topic')] || domains.subtraction, mode: params.get('mode') === 'sheet' ? 'sheet' : 'live', who: params.get('as') || 'me', obs: [], current: null, done: false };
+  const s = { dom: domains[params.get('topic')] || domains.subtraction, mode: params.get('mode') === 'sheet' ? 'sheet' : 'live', who: params.get('as') || 'me', obs: [], current: null, done: false, own: params.get('sheet') !== 'ready', rows: [] };
+  const blank = () => Array.from({ length: START_ROWS }, () => ({ problem: '', answer: '' }));
+  s.rows = blank();
 
   const whoOptions = () => `<option value="me">A real student (type their answers)</option>${s.dom.hypotheses.filter(h => !h.parts).map(h => `<option value="${h.id}"${s.who === h.id ? ' selected' : ''}>Simulated: ${esc(h.name)}</option>`).join('')}`;
   const sim = () => s.dom.hypotheses.find(h => h.id === s.who);
@@ -29,7 +39,7 @@ export function diagnosePage(main, params) {
       </div>
       <div id="pane" role="tabpanel"></div>`;
     main.querySelector('#who').onchange = e => { s.who = e.target.value; reset(); };
-    main.querySelectorAll('[data-topic]').forEach(b => (b.onclick = () => { s.dom = domains[b.dataset.topic]; s.who = 'me'; reset(); }));
+    main.querySelectorAll('[data-topic]').forEach(b => (b.onclick = () => { s.dom = domains[b.dataset.topic]; s.who = 'me'; s.rows = blank(); reset(); }));
     main.querySelector('#tab-live').onclick = () => { s.mode = 'live'; reset(); };
     main.querySelector('#tab-sheet').onclick = () => { s.mode = 'sheet'; reset(); };
     s.mode === 'live' ? live() : sheet();
@@ -72,7 +82,7 @@ export function diagnosePage(main, params) {
 
     const submit = raw => {
       const a = s.dom.parseAnswer(raw);
-      if (a === null) { pane.querySelector('#err').textContent = s.dom.id === 'fractions' ? 'Write a fraction like 3/4, or a whole number.' : 'Write the answer as a whole number.'; return; }
+      if (a === null) { pane.querySelector('#err').textContent = s.dom.id === 'fractions' ? 'Write a fraction like 3/4, a mixed number like 1 1/2, or a whole number.' : 'Write the answer as a whole number.'; return; }
       s.obs.push({ problem: p, answer: a });
       s.current = null;
       live();
@@ -92,9 +102,74 @@ export function diagnosePage(main, params) {
 
   function sheet() {
     const pane = main.querySelector('#pane');
+    pane.innerHTML = `<div class="seg" role="group" aria-label="Which problems?" style="margin-bottom:20px"><button type="button" id="own" aria-pressed="${s.own}">My own problems</button><button type="button" id="readymade" aria-pressed="${!s.own}">Ready-made</button></div><div id="sheet"></div>`;
+    pane.querySelector('#own').onclick = () => { s.own = true; sheet(); };
+    pane.querySelector('#readymade').onclick = () => { s.own = false; sheet(); };
+    s.own ? ownSheet(pane.querySelector('#sheet')) : readySheet(pane.querySelector('#sheet'));
+  }
+
+  function showReport(pane, obs) {
+    const out = pane.querySelector('#out');
+    out.innerHTML = reportHTML(s.dom, obs, diagnose(s.dom, obs));
+    animateBars(out);
+    out.querySelector('h2').setAttribute('tabindex', '-1');
+    out.querySelector('h2').focus();
+  }
+
+  // A worksheet the class has already done: the teacher types both the problems and the answers.
+  function ownSheet(pane) {
+    const eg = OWN[s.dom.id];
+    const row = (r, i) => `<li><span class="muted" aria-hidden="true">${i + 1}.</span>
+      <input type="text" autocomplete="off" data-part="problem" aria-label="Problem ${i + 1}" value="${esc(r.problem)}" placeholder="${i ? '' : `e.g. ${eg.problem}`}">
+      <input type="text" autocomplete="off" data-part="answer" aria-label="Student’s answer to problem ${i + 1}" value="${esc(r.answer)}" placeholder="${i ? '' : `e.g. ${eg.answer}`}"></li>`;
+    pane.innerHTML = `<form id="ws" class="sheet" novalidate>
+      <h3>${esc(s.dom.name)}: your own worksheet</h3>
+      <p class="muted small">Type each problem and exactly what the student wrote, even when it’s wrong. ${esc(eg.p)} Leave the answer empty if they skipped it.</p>
+      <ol class="own"><li class="own-head" aria-hidden="true"><span></span><b>Problem</b><b>${s.dom.id === 'decimals' ? 'Student said is larger' : 'Student wrote'}</b></li>${s.rows.map(row).join('')}</ol>
+      <p class="err" id="err" role="alert"></p>
+      <div class="row">
+        <button class="btn go" type="submit">Diagnose this worksheet</button>
+        <button class="btn ghost" type="button" id="more">Add 5 rows</button>
+        ${sim() ? '<button class="btn ghost" type="button" id="fillall">Answer as the simulated student</button>' : ''}
+      </div></form><div id="out" style="margin-top:32px"></div>`;
+    const lis = [...pane.querySelectorAll('.own li:not(.own-head)')];
+    const get = (li, part) => li.querySelector(`[data-part="${part}"]`);
+    lis.forEach((li, i) => li.querySelectorAll('input').forEach(el => (el.oninput = () => { s.rows[i][el.dataset.part] = el.value; el.removeAttribute('aria-invalid'); })));
+    pane.querySelector('#more').onclick = () => {
+      const n = s.rows.length;
+      s.rows.push(...Array.from({ length: 5 }, () => ({ problem: '', answer: '' })));
+      ownSheet(pane);
+      pane.querySelectorAll('[data-part="problem"]')[n].focus();
+    };
+    const fa = pane.querySelector('#fillall');
+    if (fa) fa.onclick = () => lis.forEach((li, i) => {
+      const p = s.dom.parse(s.rows[i].problem);
+      if (!p) return;
+      const a = sim().solve(p);
+      get(li, 'answer').value = s.rows[i].answer = s.dom.id !== 'decimals' ? s.dom.formatAnswer(a) : a === 'A' ? p.x : a === 'B' ? p.y : 'equal';
+    });
+    pane.querySelector('#ws').onsubmit = e => {
+      e.preventDefault();
+      const { obs, errors } = readWorksheet(s.dom, s.rows);
+      const err = pane.querySelector('#err');
+      pane.querySelector('#out').innerHTML = '';
+      if (errors.length) {
+        const { row: n, part } = errors[0];
+        err.textContent = `Row ${n}: I can’t read that ${part}. ${part === 'problem' ? eg.p : eg.a}`;
+        errors.forEach(x => get(lis[x.row - 1], x.part).setAttribute('aria-invalid', 'true'));
+        get(lis[n - 1], part).focus();
+        return;
+      }
+      if (obs.length < 3) { err.textContent = 'Fill in at least 3 problems with answers.'; return; }
+      err.textContent = '';
+      showReport(pane, obs);
+    };
+  }
+
+  function readySheet(pane) {
     const test = s.dom.fixedTest, dec = s.dom.id === 'decimals';
     pane.innerHTML = `<form id="ws" class="sheet" novalidate>
-      <h3>${esc(s.dom.name)} worksheet</h3>
+      <h3>${esc(s.dom.name)}: Bugspotter’s worksheet</h3>
       <p class="muted small">${dec ? 'Choose the answer the student picked.' : 'Type exactly what the student wrote, even when it’s wrong.'} Leave a box empty if they skipped it.</p>
       <ol class="ws">${test.map((p, i) => `<li><label for="w${i}">${problemHTML(s.dom, p)}</label>${dec
         ? `<select id="w${i}"><option value="">skipped</option><option value="A">${esc(p.x)}</option><option value="B">${esc(p.y)}</option><option value="=">equal</option></select>`
@@ -119,11 +194,7 @@ export function diagnosePage(main, params) {
       if (bad.length) { err.textContent = `Check problem${bad.length > 1 ? 's' : ''} ${bad.join(', ')}: that isn’t an answer I can read.`; return; }
       if (obs.length < 3) { err.textContent = 'Fill in at least 3 answers.'; return; }
       err.textContent = '';
-      const out = pane.querySelector('#out');
-      out.innerHTML = reportHTML(s.dom, obs, diagnose(s.dom, obs));
-      animateBars(out);
-      out.querySelector('h2').setAttribute('tabindex', '-1');
-      out.querySelector('h2').focus();
+      showReport(pane, obs);
     };
   }
 

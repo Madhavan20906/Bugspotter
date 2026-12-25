@@ -139,8 +139,8 @@ export const REAL_ERRORS = {
 
 export const problemKey = p => `${p.top}-${p.bottom}`;
 const parse = s => {
-  const m = String(s).replace(/\s/g, '').match(/^(\d+)[−-](\d+)$/);
-  return m && Number(m[1]) > Number(m[2]) ? { top: Number(m[1]), bottom: Number(m[2]) } : null;
+  const m = String(s).trim().match(/^(\d+)\s*[−–-]\s*(\d+)$/);
+  return m && m[1].length < 8 && Number(m[1]) > Number(m[2]) ? { top: Number(m[1]), bottom: Number(m[2]) } : null;
 };
 
 // Covers no-borrow, simple borrow, borrow across zeros, shorter bottom, N−0 and 0−N.

@@ -1,7 +1,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { diagnose, nextProblem, exposers, UNKNOWN, rng } from '../js/engine/core.js';
+import { diagnose, nextProblem, exposers, shouldStop, UNKNOWN, rng } from '../js/engine/core.js';
 import { domains } from '../js/engine/domains.js';
+import { readWorksheet } from '../js/engine/worksheet.js';
 import { run, HOME_SHEET, REAL_ERRORS, ADDED_AFTER_CHECK } from '../js/engine/subtraction.js';
 import { reportHTML } from '../js/ui/report.js';
 
@@ -164,4 +165,41 @@ test('both students on the home page get a confident, correct diagnosis', () => 
     assert.ok(top.p > 0.9, `${id} ${top.p}`);
     assert.equal(obs.filter(o => o.answer === solve(S, 'correct', o.problem)).length, 3);
   }
+});
+
+test('mixed numbers are read as mixed numbers', () => {
+  const same = (s, n, d) => assert.ok(Fr.equal(Fr.parseAnswer(s), { n, d }), s);
+  same('1 1/2', 3, 2); same('  2   3/4 ', 11, 4); same('1 1 / 2', 3, 2); same('11/2', 11, 2); same('3 / 2', 3, 2); same('2', 2, 1);
+  for (const bad of ['1 2', '1 1/0', '1/0', '1 1', '1/2/3', '']) assert.equal(Fr.parseAnswer(bad), null, `"${bad}"`);
+  assert.equal(Fr.parse('1 1/2 + 1/3'), null, 'a mixed number in a problem is refused, not read as 11/2');
+  assert.ok(Fr.parse('1/2 + 1/3'));
+  assert.equal(S.parse('7 02 - 48'), null);
+});
+
+test('a student who is right but writes mixed numbers is told so', () => {
+  const mixed = ({ n, d }) => (n > d && n % d ? `${Math.floor(n / d)} ${n % d}/${d}` : `${n}/${d}`);
+  const obs = [];
+  while (obs.length < 15) {
+    const p = nextProblem(Fr, obs, Fr.pool());
+    obs.push({ problem: p, answer: Fr.parseAnswer(mixed(solve(Fr, 'correct', p))) });
+    if (shouldStop(diagnose(Fr, obs)[0], obs.length)) break;
+  }
+  const top = diagnose(Fr, obs)[0];
+  assert.equal(top.id, 'correct');
+  assert.ok(top.p >= 0.95);
+  assert.match(reportHTML(Fr, obs, diagnose(Fr, obs)), /No misconception found/);
+});
+
+test('a teacher can type their own worksheet', () => {
+  const rows = (...xs) => xs.map(([problem, answer]) => ({ problem, answer }));
+  const own = readWorksheet(S, rows(['95 - 37', '62'], ['614-258', '444'], ['', ''], ['820 − 45', '825'], ['73 – 19', '66'], ['50 - 8', '']));
+  assert.deepEqual(own.errors, []);
+  assert.equal(own.obs.length, 4, 'blank rows and skipped answers are left out');
+  assert.equal(diagnose(S, own.obs)[0].id, 'smaller-from-larger');
+  const bad = readWorksheet(S, rows(['95 - 37', '62'], ['hello', '3'], ['37 - 95', '2'], ['80 - 20', 'x']));
+  assert.deepEqual(bad.errors, [{ row: 2, part: 'problem' }, { row: 3, part: 'problem' }, { row: 4, part: 'answer' }]);
+  const dec = readWorksheet(D, rows(['0.45 vs 0.6', '0.45'], ['0.3 or 0.25', '.25'], ['0.7 vs 0.70', 'equal'], ['0.8 vs 0.75', '0.75']));
+  assert.deepEqual(dec.obs.map(o => o.answer), ['A', 'B', '=', 'B']);
+  assert.deepEqual(readWorksheet(D, rows(['0.45 vs 0.6', '0.5'])).errors, [{ row: 1, part: 'answer' }]);
+  assert.equal(readWorksheet(Fr, rows(['3/4 + 3/4', '1 1/2'])).obs[0].answer.n, 6 / 4 * 2);
 });

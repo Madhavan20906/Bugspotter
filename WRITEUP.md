@@ -17,7 +17,7 @@ A good teacher can find the rule by studying a worksheet. A teacher with 35 stud
 
 **Every misconception is a small program.** The library has 64 wrong rules across subtraction, fractions and decimals. Bugspotter runs all of them on the problems a student answered and finds the one that reproduces the student's exact answers.
 
-**Diagnose, for teachers.** Run a live session or type in a finished worksheet.
+**Diagnose, for teachers.** Run a live session, or type in a worksheet the class has already done, with your own problems.
 
 - Each next problem is chosen to separate the rules that are still possible.
 - The report names the rule and redraws the student's pencil working, with the wrong column highlighted.
@@ -45,7 +45,7 @@ What Bugspotter adds is the combination, free and in a browser:
 
 ## How I built it
 
-The engine is plain JavaScript with no dependencies. Subtraction is simulated column by column, so each bug produces its own pencil marks as well as its answer. Bayesian inference scores every rule, and the next problem is the one expected to remove the most uncertainty. 17 automated tests cover the engine and the report.
+The engine is plain JavaScript with no dependencies. Subtraction is simulated column by column, so each bug produces its own pencil marks as well as its answer. Bayesian inference scores every rule, and the next problem is the one expected to remove the most uncertainty. 20 automated tests cover the engine and the report.
 
 **AI disclosure:** I built this with Claude Code as a coding assistant for the engine, interface, tests, evaluation and drafting. The product itself uses no language model. Its reasoning is open to inspection.
 

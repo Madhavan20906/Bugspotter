@@ -9,16 +9,16 @@ const pct = x => `${Math.round(x * 100)}%`;
 const pct1 = x => `${(x * 100).toFixed(1)}%`;
 
 function chart(d, id) {
-  const W = 560, H = 260, L = 44, R = 12, T = 12, B = 36;
+  const W = 560, H = 280, L = 44, R = 12, T = 12, B = 56;
   const k = d.strategies.adaptive.accuracyAt.length;
   const x = i => L + (i * (W - L - R)) / (k - 1), y = v => T + (1 - v) * (H - T - B);
   const grid = [0, 0.25, 0.5, 0.75, 1].map(v => `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="#DCE5EC"/><text x="${L - 8}" y="${y(v) + 4}" text-anchor="end">${pct(v)}</text>`).join('');
-  const ticks = [1, 3, 5, 10, 15].filter(t => t <= k).map(t => `<text x="${x(t - 1)}" y="${H - 14}" text-anchor="middle">${t}</text>`).join('');
+  const ticks = [1, 3, 5, 10, 15].filter(t => t <= k).map(t => `<text x="${x(t - 1)}" y="${H - 34}" text-anchor="middle">${t}</text>`).join('');
   const lines = Object.entries(d.strategies).map(([s, v]) => `<polyline fill="none" stroke="${COLORS[s]}" stroke-width="${s === 'adaptive' ? 3 : 2}" ${s === 'random' ? 'stroke-dasharray="6 5"' : ''} points="${v.accuracyAt.map((a, i) => `${x(i)},${y(a)}`).join(' ')}"/>`).join('');
   const a = d.strategies.adaptive, f = d.strategies.fixed;
   const summary = `Share of simulated students diagnosed correctly after each problem. After 5 problems: adaptive ${pct(a.accuracyAt[4])}, fixed worksheet ${pct(f.accuracyAt[4])}, random ${pct(d.strategies.random.accuracyAt[4])}.`;
   return `<figure class="chart sheet" style="margin:0"><figcaption><h3>${esc(domains[id].name)}</h3><p class="small muted">Correct diagnosis after each problem asked</p></figcaption>
-    <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(summary)}">${grid}${ticks}<text x="${(W + L) / 2}" y="${H}" text-anchor="middle">problems asked</text>${lines}</svg>
+    <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(summary)}">${grid}${ticks}<text x="${(W + L) / 2}" y="${H - 10}" text-anchor="middle">problems asked</text>${lines}</svg>
     <div class="legend">${Object.keys(d.strategies).map(s => `<span style="--c:${COLORS[s]}">${LABEL[s]}</span>`).join('')}</div></figure>`;
 }
 

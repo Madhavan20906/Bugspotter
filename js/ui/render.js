@@ -17,7 +17,7 @@ export function problemHTML(dom, p) {
 // raw: show a student's fraction exactly as written; otherwise in lowest terms.
 export function answerHTML(dom, a, p, raw = false) {
   if (a === null || a === undefined) return '';
-  if (dom.id === 'fractions') { if (raw) return fracOf(a); const g = gcd(a.n, a.d) || 1; return fracOf({ n: a.n / g, d: a.d / g }); }
+  if (dom.id === 'fractions') { if (raw) return a.whole ? `${a.whole} ${frac(a.n - a.whole * a.d, a.d)}` : fracOf(a); const g = gcd(a.n, a.d) || 1; return fracOf({ n: a.n / g, d: a.d / g }); }
   return esc(dom.formatAnswer(a, p));
 }
 
@@ -67,7 +67,7 @@ const dParts = s => s.split('.')[1] || '';
 const decSteps = {
   correct: ({ x, y }) => { const n = Math.max(dParts(x).length, dParts(y).length); const pad = s => `${s.split('.')[0]}.${dParts(s).padEnd(n, '0')}`; return `${pad(x)} vs ${pad(y)}`; },
   'longer-is-larger': ({ x, y }) => `reads ${dParts(x)} vs ${dParts(y)} as whole numbers`,
-  'shorter-is-larger': ({ x, y }) => `${dParts(x).length} decimal place${dParts(x).length > 1 ? 's' : ''} vs ${dParts(y).length}: fewer places means bigger`,
+  'shorter-is-larger': ({ x, y }) => `${dParts(x).length} decimal place${dParts(x).length === 1 ? '' : 's'} vs ${dParts(y).length}: fewer places means bigger`,
   reciprocal: ({ x, y }) => `thinks of 1/${dParts(x)} vs 1/${dParts(y)}`,
   'zero-makes-small': ({ x, y }) => (dParts(x).startsWith('0') !== dParts(y).startsWith('0') ? 'the one with a 0 after the point must be small' : `reads ${dParts(x)} vs ${dParts(y)} as whole numbers`),
   'money-thinking': ({ x, y }) => `only looks at cents: ${Number(x).toFixed(3).slice(0, -1)} vs ${Number(y).toFixed(3).slice(0, -1)}`,
