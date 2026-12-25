@@ -1,8 +1,9 @@
 // The diagnosis report: what rule, the evidence, the working, and what to do next.
 import { UNKNOWN, exposers, nextProblem, predict, separator } from '../engine/core.js';
+import { SURE } from '../engine/classroom.js';
 import { answerHTML, beliefsHTML, esc, pctOf, problemHTML, workHTML } from './render.js';
 
-const SURE = 0.8; // below this the report asks for one more problem instead of giving a verdict
+// Below SURE the report asks for one more problem instead of giving a verdict.
 const byId = (dom, id) => dom.hypotheses.find(h => h.id === id);
 
 export function reportHTML(dom, obs, post) {

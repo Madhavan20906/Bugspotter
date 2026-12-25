@@ -4,6 +4,7 @@ import { HOME_SHEET } from './engine/subtraction.js';
 import { esc, pctOf, problemHTML, workHTML } from './ui/render.js';
 import { animateBars } from './ui/shared.js';
 import { diagnosePage } from './ui/diagnose.js';
+import { classPage } from './ui/classview.js';
 import { detectivePage } from './ui/detective.js';
 import { libraryPage } from './ui/library.js';
 import { evidencePage } from './ui/evidence.js';
@@ -52,6 +53,7 @@ function home(main) {
     </section>
     <section class="cards">
       <a class="sheet" href="#/diagnose" style="text-decoration:none;color:inherit"><h3>Diagnose</h3><p class="muted small">Run a live session with a student, or type in a worksheet they have already done.</p></a>
+      <a class="sheet" href="#/class" style="text-decoration:none;color:inherit"><h3>Class</h3><p class="muted small">Paste a whole class’s answers and group the students by rule instead of by mark.</p></a>
       <a class="sheet" href="#/detective" style="text-decoration:none;color:inherit"><h3>Detective</h3><p class="muted small">For students: find a pretend student’s hidden rule, then prove it by predicting their answers.</p></a>
       <a class="sheet" href="#/evidence" style="text-decoration:none;color:inherit"><h3>Evidence</h3><p class="muted small">How accurate it is on simulated students, and where it falls short.</p></a>
     </section>`;
@@ -74,7 +76,7 @@ function home(main) {
   };
 }
 
-const routes = { '': home, diagnose: diagnosePage, detective: detectivePage, library: libraryPage, evidence: evidencePage };
+const routes = { '': home, diagnose: diagnosePage, class: classPage, detective: detectivePage, library: libraryPage, evidence: evidencePage };
 
 function route() {
   const [path, query = ''] = location.hash.replace(/^#\/?/, '').split('?');

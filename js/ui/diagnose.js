@@ -16,7 +16,7 @@ const START_ROWS = 6;
 const { confidence: STOP, minProblems: MIN } = STOPPING;
 
 export function diagnosePage(main, params) {
-  const s = { dom: domains[params.get('topic')] || domains.subtraction, mode: params.get('mode') === 'sheet' ? 'sheet' : 'live', who: params.get('as') || 'me', obs: [], current: null, done: false, own: params.get('sheet') !== 'ready', rows: [] };
+  const s = { dom: domains[params.get('topic')] || domains.subtraction, mode: params.get('mode') === 'sheet' ? 'sheet' : 'live', who: params.get('as') || 'me', obs: [], current: null, done: false, own: params.get('sheet') !== 'ready', rows: [], skipped: [], steps: [], peek: false };
   const blank = () => Array.from({ length: START_ROWS }, () => ({ problem: '', answer: '' }));
   s.rows = blank();
   // A finished worksheet passed in the link (problem=answer;...), as the home page does: fill it in and diagnose it.
@@ -52,18 +52,30 @@ export function diagnosePage(main, params) {
     s.mode === 'live' ? live() : sheet();
   }
 
-  function reset() { s.obs = []; s.current = null; s.done = false; render(); }
+  function reset() { s.skipped = []; s.steps = []; s.peek = false; s.obs = []; s.current = null; s.done = false; render(); }
 
   function live() {
     const pane = main.querySelector('#pane');
     const post = diagnose(s.dom, s.obs);
     const top = post[0];
     if (!s.done && s.obs.length && shouldStop(top, s.obs.length)) s.done = true;
-    if (!s.done && !s.current) s.current = nextProblem(s.dom, s.obs, s.dom.pool());
+    const passed = new Set(s.skipped.map(s.dom.problemKey));
+    if (!s.done && !s.current) s.current = nextProblem(s.dom, s.obs, s.dom.pool().filter(p => !passed.has(s.dom.problemKey(p))));
     if (!s.current) s.done = true;
 
     const log = s.obs.length ? `<ol class="log">${s.obs.map(o => `<li><span>${problemHTML(s.dom, o.problem)}</span><span class="hand">${answerHTML(s.dom, o.answer, o.problem, true)}</span></li>`).join('')}</ol>` : '<p class="muted small">No answers yet. Every single rule starts equally likely.</p>';
-    const thinking = `<aside class="panel sheet" aria-live="polite"><h3>What Bugspotter thinks</h3>${s.obs.length ? beliefsHTML(s.dom, post) : '<p class="muted small">Waiting for the first answer.</p>'}<h3 style="margin-top:20px">Answers so far</h3>${log}</aside>`;
+    // A real student shouldn't see the engine's guesses about them while they answer. Simulated ones don't mind.
+    const real = !sim(), hidden = real && !s.peek;
+    const skips = s.skipped.length ? `<p class="small"><strong>Said “I don’t know” to:</strong> ${s.skipped.map(p => problemHTML(s.dom, p)).join(', ')}</p>` : '';
+    const thinking = hidden ? `<aside class="panel sheet"><h3>${s.done ? 'All done' : 'For the student'}</h3><p class="muted small">${s.done ? 'Pass the screen back to your teacher.' : 'Work each one out on paper, the way you normally would. It’s fine to say you don’t know.'}</p><button class="btn ghost" type="button" data-peek>Show teacher view</button></aside>` : `<aside class="panel sheet" aria-live="polite"><h3>What Bugspotter thinks</h3>${s.obs.length ? beliefsHTML(s.dom, post) : '<p class="muted small">Waiting for the first answer.</p>'}<h3 style="margin-top:20px">Answers so far</h3>${log}${skips}${real && !s.done ? '<div class="row" style="margin-top:16px"><button class="btn ghost" type="button" data-peek>Hide teacher view</button></div>' : ''}</aside>`;
+    const wirePeek = () => pane.querySelectorAll('[data-peek]').forEach(b => (b.onclick = () => { s.peek = !s.peek; live(); (pane.querySelector('[data-peek]') || pane.querySelector('.diag h2'))?.focus(); }));
+
+    if (s.done && (hidden || !s.obs.length)) {
+      pane.innerHTML = `<div class="split"><div class="sheet ask"><h2>${s.obs.length ? 'That’s everything. Thank you.' : 'Nothing to go on yet'}</h2><p>${s.obs.length ? 'Your teacher can open the report now.' : 'The student didn’t answer any problems, so there is nothing to diagnose.'}</p><div class="row">${s.obs.length ? '<button class="btn go" type="button" data-peek>Show the report</button>' : ''}<button class="btn ghost" type="button" id="again">Start a new session</button></div></div></div>`;
+      wirePeek();
+      pane.querySelector('#again').onclick = reset;
+      return;
+    }
 
     if (s.done) {
       pane.innerHTML = `<div class="split"><div>${reportHTML(s.dom, s.obs, post)}<div class="row" style="margin-top:28px"><button class="btn" id="again">Start a new session</button></div></div>${thinking}</div>`;
@@ -77,13 +89,15 @@ export function diagnosePage(main, params) {
       ? `<p class="muted" id="q-label">Which is larger?</p><div class="choices" role="group" aria-labelledby="q-label">${['A', 'B', '='].map(c => `<button class="btn ghost" data-ans="${c}">${c === '=' ? 'They’re equal' : esc(c === 'A' ? p.x : p.y)}</button>`).join('')}</div>`
       : `<div class="field"><label for="ans">Answer</label><input id="ans" type="text" inputmode="${s.dom.id === 'fractions' ? 'text' : 'numeric'}" autocomplete="off" placeholder="${s.dom.id === 'fractions' ? 'e.g. 5/6' : ''}"></div>`;
     pane.innerHTML = `<div class="split"><div class="sheet ask">
-        <p class="muted">Problem ${s.obs.length + 1}${s.obs.length < MIN ? '' : `, stops once one rule passes ${STOP * 100}%`}</p>
+        <p class="muted">Problem ${s.obs.length + s.skipped.length + 1}${s.obs.length < MIN || hidden ? '' : `, stops once one rule passes ${STOP * 100}%`}</p>
         <div class="big">${s.dom.id === 'decimals' ? `${esc(p.x)} or ${esc(p.y)}` : problemHTML(s.dom, p).replace('problem-inline', '')}</div>
         <form id="f" class="ask" novalidate>${input}
           <p class="err" id="err" role="alert"></p>
-          <div class="row">${dec ? '' : '<button class="btn go" type="submit">Check answer</button>'}
+          <div class="row">${dec ? '' : `<button class="btn go" type="submit">${real ? 'Next' : 'Check answer'}</button>`}
           ${sim() ? `<button class="btn ghost" type="button" id="fill">Answer as the simulated student</button>` : ''}
-          ${s.obs.length >= MIN ? '<button class="btn ghost" type="button" id="finish">Finish and see the report</button>' : ''}</div>
+          ${real ? '<button class="btn ghost" type="button" id="dunno">I don’t know</button>' : ''}
+          ${real && (s.obs.length || s.skipped.length) ? '<button class="btn ghost" type="button" id="undo">Undo last</button>' : ''}
+          ${s.obs.length >= MIN ? `<button class="btn ghost" type="button" id="finish">Finish${hidden ? '' : ' and see the report'}</button>` : ''}</div>
         </form></div>${thinking}</div>`;
     animateBars(pane);
 
@@ -91,6 +105,7 @@ export function diagnosePage(main, params) {
       const a = s.dom.parseAnswer(raw);
       if (a === null) { pane.querySelector('#err').textContent = s.dom.id === 'fractions' ? 'Write a fraction like 3/4, a mixed number like 1 1/2, or a whole number.' : 'Write the answer as a whole number.'; return; }
       s.obs.push({ problem: p, answer: a });
+      s.steps.push('answer');
       s.current = null;
       live();
       const next = pane.querySelector('#ans, [data-ans]');
@@ -103,6 +118,12 @@ export function diagnosePage(main, params) {
       const a = sim().solve(p);
       if (dec) submit(a); else { pane.querySelector('#ans').value = s.dom.formatAnswer(a); submit(pane.querySelector('#ans').value); }
     };
+    wirePeek();
+    const focusAnswer = () => pane.querySelector('#ans, [data-ans]')?.focus();
+    const dunno = pane.querySelector('#dunno');
+    if (dunno) dunno.onclick = () => { s.skipped.push(p); s.steps.push('skip'); s.current = null; live(); focusAnswer(); };
+    const undo = pane.querySelector('#undo');
+    if (undo) undo.onclick = () => { s.current = s.steps.pop() === 'skip' ? s.skipped.pop() : s.obs.pop().problem; live(); focusAnswer(); };
     const fin = pane.querySelector('#finish');
     if (fin) fin.onclick = () => { s.done = true; live(); };
   }

@@ -26,6 +26,8 @@ Meera and Tom both score **3 out of 6**. The gradebook says they need the same h
 
 Neither is careless. Each is following a rule perfectly, and the rule is wrong. More practice makes them faster at it.
 
+This is common. When Brown and Burton (1978) analysed tests from 1,325 students in grades 4 to 6, **nearly 40% made consistent, rule-like errors**. In Steinle and Stacey's decimals study (1998), 32% of the 294 Grade 5 students tested followed "longer is larger".
+
 **A mark tells you how many. Bugspotter tells you why.**
 
 ## See it work
@@ -38,16 +40,17 @@ The simulated student below borrows past zeros. Bugspotter doesn't know that. It
 
 1. **[Open the home page](https://madhavan20906.github.io/Bugspotter/)** and press **Find each student's rule**.
 2. **[Run a live diagnosis](https://madhavan20906.github.io/Bugspotter/#/diagnose?as=borrow-skip-zero)** and press **Answer as the simulated student** three times.
-3. **[Play Detective](https://madhavan20906.github.io/Bugspotter/#/detective?as=borrow-skip-zero)**. Ask `83-44`, then `302-47`, and work out the rule yourself.
+3. **[Open a sample class](https://madhavan20906.github.io/Bugspotter/#/class?sample)** and switch from **Group by mark** to **Group by rule**.
+4. **[Play Detective](https://madhavan20906.github.io/Bugspotter/#/detective?as=borrow-skip-zero)**. Ask `83-44`, then `302-47`, and work out the rule yourself.
 
 ### For judges
 
 | Criterion | Where to look |
 |---|---|
-| **Short on time?** | The [3-minute demo video](https://youtu.be/nWYb2MHe0IY) shows every part of the app |
+| **Short on time?** | The [3-minute demo video](https://youtu.be/nWYb2MHe0IY) shows the diagnosis, Detective and the evaluation. The [Class page](https://madhavan20906.github.io/Bugspotter/#/class?sample) was added after it was recorded |
 | **Problem clarity** | [The problem](#the-problem): two students, same mark, different wrong rules |
 | **Creativity** | [How it works](#how-it-works): every misconception is a program that runs, and the next problem is chosen to split the rules still in play. See also [what's new here, and what isn't](#whats-new-here-and-what-isnt) |
-| **Prototype quality** | The [live site](https://madhavan20906.github.io/Bugspotter/) with three topics and two modes, 22 passing tests, no build step, and a layout that works on phones |
+| **Prototype quality** | The [live site](https://madhavan20906.github.io/Bugspotter/) for one student, a whole class, or students themselves, with 28 passing tests, no build step, and a layout that works on phones |
 | **Evaluation and planning** | [Does it work?](#does-it-work): simulated students, a flaw found, improved and retested on fresh data, a check against real student errors, and the limits. The [study plan](WRITEUP.md#plan-for-a-real-study) is in the write-up |
 
 ## What you get
@@ -64,6 +67,8 @@ Run a live session, or type in a worksheet the student has already finished: you
 - **Why it makes sense to the student**, so the conversation starts from their thinking
 - **What to do next:** a fix, a self-check, and one problem that would confirm the diagnosis
 
+During a live session the student doesn't see the engine's guesses. They can say "I don't know" or undo a typing mistake, and the teacher opens the report at the end.
+
 It also knows when not to answer:
 
 | Situation | What it says |
@@ -74,6 +79,17 @@ It also knows when not to answer:
 | Two rules are close | "Not certain yet", plus a problem that separates them |
 
 <p align="center"><img src="docs/images/worksheet.png" width="760" alt="A teacher's own worksheet: five typed subtraction problems with the student's answers."></p>
+
+### For a whole class: groups by reason
+
+Paste the class's answers from a spreadsheet. Bugspotter diagnoses every student and regroups them by the rule they follow. In the sample class, **ten students score 3 out of 15, and they follow three different wrong rules**.
+
+<p align="center"><img src="docs/images/class.png" width="760" alt="The sample class grouped by rule. Five students take the smaller digit from the larger, and three borrow but never pay back. Each group has its own working and teaching step."></p>
+
+- Each group gets its own teaching step and a problem to check it worked
+- Select a student to open their full report
+- Print the groups, or print a ten-problem worksheet to hand out
+- Answers it can't read are listed, never guessed at
 
 ### For students: Detective
 
@@ -203,25 +219,39 @@ My first engine assumed students always follow their rule. When simulated studen
 
 Magma Math published the most common wrong answers to 431 − 163, from 2,457 student solutions. My library explained one of the top four. I added two rules, and it now explains three. I added them *after* seeing the data, so this shows coverage, not accuracy. The limits: one problem, one source, and no grade level given.
 
+### A whole class on one worksheet
+
+I also simulated 100 classes of 30 for each topic. Everyone answered the same ten-problem worksheet, with 5% slips.
+
+| Topic | Rule holders put in the right group | Students with no wrong rule put in a rule's group |
+|---|---|---|
+| Subtraction | **100.0%** | 0.1% |
+| Fractions | **100.0%** | 0.0% |
+| Decimals | **95.2%** | 0.9% |
+
+These students follow single rules the library knows, so real classes will be harder. Details: [docs/EVAL_CLASS.md](docs/EVAL_CLASS.md).
+
 ### Where it falls short
 
 - **Guessing on decimals.** A student who guesses gets a wrong rule at 95% confidence or more in 65% of simulated sessions, because there are only three possible answers. In subtraction and fractions it was 0%.
+- **Careless students.** Someone who knows the method but slips on 20% of answers is told "these answers don't match any rule I know" in 35% of simulated subtraction sessions. It rarely invents a rule for them, but it can't clear them either.
 - **Clearing a student takes longer.** Someone with no misconception needs about 8 to 10 problems.
 - **Three wrong rules at once** aren't modelled. It usually names some of them.
 - **It only knows its library.** New misconceptions can be flagged, not named.
 
-Every simulated-student number here comes from [docs/EVAL.md](docs/EVAL.md), and you can regenerate them with `npm run eval`.
+Apart from the class table, every simulated-student number here comes from [docs/EVAL.md](docs/EVAL.md). You can regenerate them with `npm run eval` and `npm run eval:class`.
 
 ## What's new here, and what isn't
 
-The core idea is nearly fifty years old, and it deserves credit. **BUGGY** (Brown & Burton, 1978) modelled bugs as procedures and turned diagnosing them into a game. **DEBUGGY** (Burton) diagnosed subtraction automatically. **Feldman et al. (2018)** generated buggy procedures from student work. **Eedi** links multiple-choice options to misconceptions.
+The core idea is nearly fifty years old, and it deserves credit. **BUGGY** (Brown & Burton, 1978) modelled bugs as procedures and turned diagnosing them into a game. **DEBUGGY** (Burton) diagnosed subtraction automatically. **Feldman et al. (2018)** generated buggy procedures from student work. **Eedi** links multiple-choice options to misconceptions. **MalruleLib** (Chen, Liu & Sonkar, 2026) turned 101 documented wrong rules into programs for training and testing AI models.
 
 Bugspotter combines these things in one free web page:
 
 - Students write their own answers, with no options to hint at the mistake
 - The report redraws the *working*, not only the label
 - It handles slips, rules used only sometimes, and rules it doesn't know
-- One engine covers three topics, for teachers and students
+- It chooses each next problem to separate the rules still possible
+- One engine covers three topics, for one student, a whole class, or students themselves
 
 ## Privacy and accessibility
 
@@ -242,8 +272,9 @@ python3 -m http.server 8000    # open http://localhost:8000
 With Node 20 or newer:
 
 ```sh
-npm test        # 22 tests, about a second
+npm test        # 28 tests, about a second
 npm run eval    # rebuilds docs/eval.json and docs/EVAL.md, about 15 minutes
+npm run eval:class   # rebuilds docs/EVAL_CLASS.md, a few seconds
 ```
 
 The tests check that every rule reproduces its known answers, that all 64 wrong rules can be recovered, that one slip doesn't turn a correct student into a "buggy" one, and that the report never gives an all-clear without evidence.
@@ -260,10 +291,13 @@ js/engine/fractions.js     fraction rules
 js/engine/decimals.js      decimal rules
 js/engine/domains.js       puts the three topics together
 js/engine/worksheet.js     reads a teacher's own worksheet
-js/ui/                     diagnose, report, detective, library, evidence
+js/engine/classroom.js     reads a class table and groups students by rule
+js/ui/                     diagnose, class, report, detective, library, evidence
 scripts/eval.mjs           the simulated-student evaluation
-tests/engine.test.mjs      22 tests
+scripts/eval-class.mjs     the simulated-class evaluation
+tests/                     28 tests
 docs/EVAL.md, eval.json    evaluation results
+docs/EVAL_CLASS.md         class evaluation results
 docs/VIDEO_SCRIPT.md       demo video script
 WRITEUP.md                 the hackathon write-up
 ```
@@ -286,13 +320,14 @@ Diagnosis, problem choice, Detective and the library page pick it up automatical
 
 1. **Test with real students.** The [write-up](WRITEUP.md#plan-for-a-real-study) has the plan: compare its diagnoses with a teacher's, then check whether targeted help works better than re-teaching.
 2. **Detect guessing** on decimals.
-3. **Class view:** group students by misconception instead of by mark.
-4. **Collect unknown patterns** so teachers can name new rules.
+3. **Collect unknown patterns** so teachers can name new rules.
 
 ## References
 
 - Brown & Burton (1978). Diagnostic models for procedural bugs in basic mathematical skills. *Cognitive Science*, 2(2).
 - Burton (1982). Diagnosing bugs in a simple procedural skill. In *Intelligent Tutoring Systems*. Academic Press.
+- Chen, Liu & Sonkar (2026). MalruleLib: Large-scale executable misconception reasoning with step traces for modeling student thinking in mathematics. [arXiv:2601.03217](https://arxiv.org/abs/2601.03217).
+- Steinle & Stacey (1998). The incidence of misconceptions of decimal notation amongst students in grades 5 to 10. *MERGA 21*.
 - VanLehn (1990). *Mind Bugs: The Origins of Procedural Misconceptions*. MIT Press.
 - Feldman et al. (2018). Automatic diagnosis of students' misconceptions in K-8 mathematics. *CHI 2018*.
 

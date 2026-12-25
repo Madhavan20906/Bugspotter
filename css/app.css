@@ -225,3 +225,42 @@ td.n { color: var(--miss); font-weight: 700; }
 @media (max-width: 900px) { .ev-row { grid-template-columns: 1fr; } }
 label.row { max-width: 100%; }
 label.row select { flex: 1 1 220px; min-width: 0; }
+
+/* Class view */
+.bar nav a { white-space: nowrap; }
+#cf { display: grid; gap: 10px; }
+#cf p { margin: 0; }
+textarea { width: 100%; font: 400 1rem/1.7 var(--mono); color: var(--pen); background: #fff; border: 2px solid var(--ink); border-radius: 6px; padding: 10px 12px; resize: vertical; white-space: pre; overflow: auto; }
+.class-head { display: grid; gap: 12px; scroll-margin-top: 90px; }
+.class-head p { margin: 0; }
+#class-out, #one { scroll-margin-top: 80px; }
+.groups { display: grid; gap: 24px; margin-top: 24px; }
+.group h3 { font-size: 1.35rem; }
+.group h4 { margin: 0; font-size: 1.0625rem; }
+.group p { margin: 6px 0; }
+.group.is-rule > h3 { color: var(--check); font-weight: 800; }
+.mark-no { color: var(--miss); font-size: 1.7rem; margin-right: 8px; }
+.same { font-weight: 600; }
+.group-body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px; margin-top: 16px; padding-top: 12px; border-top: 1px dashed #C3D0DB; }
+.chips { list-style: none; padding: 0; margin: 12px 0 4px; display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { font: 600 1rem/1 var(--sans); color: var(--ink); background: var(--paper); border: 1px solid #8D9CB0; border-radius: 4px; min-height: 44px; padding: 8px 12px; display: inline-flex; align-items: center; gap: 10px; cursor: pointer; }
+.chip span { font-family: var(--hand); font-weight: 400; color: var(--miss); }
+.chip:hover, .chip[aria-expanded="true"] { background: #FCF4C4; }
+.chip.flat, .chip.flat:hover { cursor: default; background: transparent; border-style: dashed; }
+.ask-next { padding-left: 20px; margin: 8px 0 0; }
+.print-check { display: none; }
+@media (max-width: 700px) { .group-body { grid-template-columns: minmax(0, 1fr); gap: 12px; } }
+
+@media print {
+  body { background: #fff; font-size: 11pt; }
+  .bar, .foot, .skip, .no-print { display: none !important; }
+  main { padding: 0; max-width: none; }
+  .sheet { box-shadow: none; }
+  .group { break-inside: avoid; }
+  .groups { gap: 14px; }
+  .printing-check #class-out { display: none; }
+  .printing-check .print-check { display: block; }
+  .print-check ol { columns: 2; column-gap: 40px; padding-left: 24px; margin-top: 24px; }
+  .print-check li { break-inside: avoid; min-height: 4.4cm; }
+  .print-check .problem-inline { margin-left: 10px; font-size: 16pt; }
+}
