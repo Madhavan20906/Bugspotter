@@ -11,7 +11,7 @@ Their answers tell a different story. For 83 − 44, Meera writes **41**. In eve
 
 This is well documented. Brown and Burton (1978) showed that many subtraction errors are systematic: the child faithfully runs a procedure that is wrong in one specific way. Similar patterns appear in decimals ("0.45 is bigger than 0.6 because 45 is bigger than 6") and in fractions (1/2 + 1/3 = 2/5).
 
-A good teacher can find the rule by studying a worksheet. A teacher with 35 students rarely has the time. Bugspotter is for maths teachers and tutors in grades 3–8, and for the students themselves.
+ConstructEd's brief names the same gap: tools measure accuracy, not understanding. A wrong answer holds information about how the student thinks, and a mark throws it away. A good teacher can find the rule by studying a worksheet. A teacher with 35 students rarely has the time. Bugspotter is for maths teachers and tutors in grades 3–8, and for the students themselves.
 
 ## The solution: misconceptions you can run
 
@@ -71,7 +71,7 @@ Adapting to the student saves problems in subtraction and decimals. In fractions
 
 The cost is that a student with *no* misconception now needs 8 to 10 problems before Bugspotter says so.
 
-**A check against real errors.** Magma Math (2025) published the most common wrong answers to 431 − 163, from 2,457 student solutions. My library explained one of the top four, so I added two rules and it now explains three. I added them after seeing the data, so this shows coverage, not accuracy.
+**A check against real errors.** Magma Math (2025) published the most common wrong answers to 431 − 163, from 2,457 student solutions. My library explained one of the top four, so I added two rules and it now explains three. I added them after seeing the data, so this shows coverage, not accuracy. The limits: one problem, one source, and the source doesn't give the students' grade level.
 
 **Known limits**
 
