@@ -299,6 +299,7 @@ tests/                     28 tests
 docs/EVAL.md, eval.json    evaluation results
 docs/EVAL_CLASS.md, eval_class.json   class evaluation results
 docs/VIDEO_SCRIPT.md       demo video script
+docs/SESSION_GUIDE.md      how to run one real session, with consent
 WRITEUP.md                 the hackathon write-up
 ```
 
@@ -318,7 +319,7 @@ Diagnosis, problem choice, Detective and the library page pick it up automatical
 
 ## What's next
 
-1. **Test with real students.** The [write-up](WRITEUP.md#plan-for-a-real-study) has the plan: compare its diagnoses with a teacher's, then check whether targeted help works better than re-teaching.
+1. **Test with real students.** The [write-up](WRITEUP.md#plan-for-a-real-study) has the plan: compare its diagnoses with a teacher's, then check whether targeted help works better than re-teaching. The [session guide](docs/SESSION_GUIDE.md) explains how to try it carefully with one student first.
 2. **Detect guessing** on decimals.
 3. **Collect unknown patterns** so teachers can name new rules.
 
