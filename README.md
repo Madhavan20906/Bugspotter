@@ -242,7 +242,7 @@ With Node 20 or newer:
 
 ```sh
 npm test        # 20 tests, about a second
-npm run eval    # rebuilds docs/eval.json and docs/EVAL.md, about 6 minutes
+npm run eval    # rebuilds docs/eval.json and docs/EVAL.md, about 15 minutes
 ```
 
 The tests check that every rule reproduces its known answers, that all 64 wrong rules can be recovered, that one slip doesn't turn a correct student into a "buggy" one, and that the report never gives an all-clear without evidence.
